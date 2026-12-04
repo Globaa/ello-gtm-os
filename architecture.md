@@ -1,8 +1,20 @@
 # Architecture: how the Ello GTM tools connect
 
-Status: DRAFT, 2026-12-04. Detail on the Clay and HubSpot loop: `context/crm-design.md` "As built". Rules: `workflow.md`. No credentials, sheet IDs or webhook URLs here: they live in `.env` and in each tool.
+Status: Week 4 connection LIVE, 2026-12-04. Detail on the Clay and HubSpot loop: `context/crm-design.md` "As built". Rules and results: `workflow.md`. No credentials, sheet IDs or webhook URLs here: they live in `.env` and in each tool.
 
-## Connections
+## Week 4: Clay, then n8n, then the Sheet
+```
+Clay Table A (nigerian-sb-leaders-enriched)
+   │  HTTP API column: POST one row as JSON
+   │  first_name, last_name, job_title, company, email, linkedin_url, fit_score
+   ▼
+n8n "Ello: Clay to Sheet" (Active)
+   Webhook "clay-leads" ─► Score and route ─► Log to Leads tab ─► Route ─► Hot / Other / Review
+   ▼
+Google Sheet "Ello Clay Leads", tab Leads (one line per row, with route and reasons)
+```
+
+## All connections
 ```
 Clay Table A ──create company + contact──► HubSpot                     (Week 3)
 HubSpot Workflow 1 ──webhook: record ID + email──► Clay Table B        (Week 3)
