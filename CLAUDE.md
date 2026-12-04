@@ -16,7 +16,7 @@ Ello (https://ello.africa/): one handle (ello.africa/@business) customers call o
 - `context/brand-kit/`: Read before writing or designing anything public. `brand.md` (voice and key phrases; no visual identity found).
 - `context/docs/`: reference docs. Read for depth on how Ello sells.
   - `gtm-system.md` (DRAFT): the 12-step outbound system, tools, decisions, four-pillar check. Miro board linked at the top.
-  - `gtm-system-flowchart.json` / `.svg`: `/miro-gtm-flowchart` spec and built layout for that board.
+  - `gtm-system-flowchart.json` / `.svg`: `/miro-gtm-flowchart` spec and built layout for that board. `gtm-system-flowchart-week4.svg`: Miro result for row 4 "Built in Week 4" (n8n step), with board IDs for later edits.
   - `case-studies.md`: no customer stories found yet; what to collect.
 - `context/docs/research/`: raw, sourced research on Ello and its market. Read when a context doc needs a source.
   - `company.md`, `customers.md`, `competitors.md`, `market.md`, `signals.md`, `voice.md` (checked 2026-11-12).

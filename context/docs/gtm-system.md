@@ -4,7 +4,7 @@ Status: DRAFT, 2026-11-13. Built from `context/icp/icp.md`, `context/icp/persona
 
 **Built so far (2026-12-04):** the Clay to HubSpot to Clay ICP-fit loop (steps 5 and 11), tested in Week 3. See Step 11, "Built in Week 3", and `context/crm-design.md` "As built".
 
-**Diagram:** [Ello GTM System on Miro](https://miro.com/app/board/uXjVEOTxAuQ=/) (drawn 2026-11-13 with `/miro-gtm-flowchart`; spec in `gtm-system-flowchart.json`, layout in `gtm-system-flowchart.svg`). If this doc changes, edit the spec, rebuild, and update the board.
+**Diagram:** [Ello GTM System on Miro](https://miro.com/app/board/uXjVEOTxAuQ=/) (drawn 2026-11-13 with `/miro-gtm-flowchart`; spec in `gtm-system-flowchart.json`, layout in `gtm-system-flowchart.svg`). If this doc changes, edit the spec, rebuild, and update the board. Row 4 "Built in Week 4" (Clay to n8n to Google Sheet) added 2026-12-05 below the three design rows; its board IDs are in `gtm-system-flowchart-week4.svg` (the Week 3 loop is not drawn yet).
 
 ## The shape of the system
 
