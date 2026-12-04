@@ -339,7 +339,7 @@ Build three reports in the custom report builder and save them to a dashboard "E
 
 ## Phase 9: Update the Context OS and submit
 
-Status: IN PROGRESS, 2026-12-04. Context OS updated: `context/crm-design.md` "As built" (property dictionary, pipeline and stage IDs, segments, both workflows, Clay tables, dashboard, test results, gaps); `context/docs/gtm-system.md` (status line and Step 11 "Built in Week 3" with the loop and how it differs from the design); CLAUDE.md index. Build Log Week 3 row filled (5 links and notes, read back). Notion mirror updated 2026-12-04 (gtm-system, crm-design, crm-test-log, output/hubspot). Still open: the Miro diagram is not updated (Miro needs authorizing with `/mcp`, then `/miro-gtm-flowchart`).
+Status: DONE, 2026-12-04 (marked by Fredrick; the Miro diagram rebuild is not done and moves to Week 4). Context OS updated: `context/crm-design.md` "As built" (property dictionary, pipeline and stage IDs, segments, both workflows, Clay tables, dashboard, test results, gaps); `context/docs/gtm-system.md` (status line and Step 11 "Built in Week 3" with the loop and how it differs from the design); CLAUDE.md index. Build Log Week 3 row filled (5 links and notes, read back). Notion mirror updated 2026-12-04 (gtm-system, crm-design, crm-test-log, output/hubspot). Still open: the Miro diagram is not updated (Miro needs authorizing with `/mcp`, then `/miro-gtm-flowchart`).
 
 Prompt for Claude Code:
 

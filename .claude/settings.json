@@ -1,4 +1,12 @@
 {
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:www.accessbankplc.com)",
+      "WebFetch(domain:www.gtbank.com)",
+      "WebFetch(domain:www.zenithbank.com)",
+      "WebFetch(domain:www.firstbanknigeria.com)"
+    ]
+  },
   "enabledPlugins": {
     "miro@miro-ai": true
   }

@@ -9,6 +9,7 @@ Ello (https://ello.africa/): one handle (ello.africa/@business) customers call o
   - `icp.md` (DRAFT): five-layer ICP, not-a-fit list, open questions.
   - `personas.md` (DRAFT): owner (economic buyer), customer-facing staff (champion), social/ads runner (influencer, hypothesis).
   - `signal-matrix.md` (DRAFT): segments x personas with angles, scored signals, top five to build, workflow tracker.
+  - `icp-rule-workflow-b.md` (DRAFT): Workflow B ICP rule (Meets / Doesn't meet / Needs review), every value quoted with file and line, conflicts and gaps listed.
 - `context/crm-design.md` (APPROVED 2026-12-03, BUILT 2026-12-04): Week 3 CRM design, decisions D1 to D16, ICP checks B0 to B6, lifecycle, Ello pipeline; "As built" holds the property dictionary, IDs, workflows, Clay tables and gaps. `context/crm-test-log.md` (DONE 2026-12-04): Phase 7 test results, record IDs only.
 - `context/positioning/`: Read before writing any pitch or comparison. `value-proposition.md`, `positioning.md`, `competitors.md` (DRAFT).
 - `context/messaging/`: Read before writing any copy. `messaging.md` (DRAFT), `facts.md` (APPROVED 2026-11-13; only source of claims for copy).
@@ -34,9 +35,10 @@ Ello (https://ello.africa/): one handle (ello.africa/@business) customers call o
 - `tools/`: scripts and tool configs (imported). Read when a task needs automation.
   - `rex/` (Clay client + `claylens/` Chrome extension, 42 files), `crawl4ai/README.md`, `agent-browser/README.md`
   - `hubspot/hubspot.py`: HubSpot API helper; reads `HUBSPOT_TOKEN` (service key, no workflow scope) from `.env`, never prints it. Portal 149830040.
+  - `jobberman/`: Python scraper for Jobberman job cards. Offline test only; live crawl on hold (terms clause 22). Output and sample page are git-ignored.
 - `weekly-priorities/`: one file per ISO week (YYYY-Www.md). Read at the start of every session. Now: `2026-W48.md`.
 - `work-log/`: one file per ISO week, timestamped entries. Write after every change. Now: `2026-W49.md`.
-- Root: `week3-clay-hubspot-loop-runbook.md` (Week 3 runbook, Phases 0 to 8 DONE, Phase 9 in progress; "Carried to Week 4" at the end). `README.md` (what this repo is), `.gitignore`, `.env` (HubSpot service key and Clay webhook URLs; git-ignored, never committed).
+- Root: `week3-clay-hubspot-loop-runbook.md` (Week 3 runbook, Phases 0 to 9 DONE 2026-12-04; "Carried to Week 4" at the end). `README.md` (what this repo is), `.gitignore`, `.env` (HubSpot service key and Clay webhook URLs; git-ignored, never committed).
 
 ## Rules
 - Cite a source for every company fact.
