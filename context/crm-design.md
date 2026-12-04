@@ -1,6 +1,6 @@
 # CRM design: Week 3 ICP rule (Workflow B)
 
-Status: APPROVED, 2026-12-03 (D1 to D15 confirmed by Fredrick). Built from `context/icp/icp-rule-workflow-b.md` (the base rule, every value quoted there with file and line) plus the Week 3 decisions below (given by Fredrick, 2026-12-03). Where a decision changes the base rule, the row says so.
+Status: APPROVED, 2026-12-03 (D1 to D15 confirmed by Fredrick). BUILT and tested 2026-12-04: see "As built" at the end. Built from `context/icp/icp-rule-workflow-b.md` (the base rule, every value quoted there with file and line) plus the Week 3 decisions below (given by Fredrick, 2026-12-03). Where a decision changes the base rule, the row says so.
 
 D5 to D13 added 2026-12-03 from the Phase 0 table in `week3-clay-hubspot-loop-runbook.md`; D14 and D15 added the same day. All confirmed by Fredrick, 2026-12-03.
 
@@ -127,3 +127,67 @@ Deal currency NGN (D8). Win % are proposals for the test, not measured.
 ## Open questions
 None of the original 7 are open: they are D5 to D11. None open:
 - None. Contact source closed by D14.
+
+## As built (Week 3, 2026-12-04)
+Built through Phases 1 to 8 of `week3-clay-hubspot-loop-runbook.md`; tests in `context/crm-test-log.md`. HubSpot portal 149830040 (data hosting eu1, company currency NGN with USD additional, time zone Africa/Lagos). No credentials or lead data here: the HubSpot service key and the Table B webhook URL live in `.env` only.
+
+### The loop
+```
+Clay Table A  ──create company + contact (Lead, Clay outbound)──►  HubSpot
+HubSpot Workflow 1  ──webhook: hs_object_id + email──►  Clay Table B
+Clay Table B  ──update contact by record ID: icp_fit, icp_reason; company: name, employees──►  HubSpot
+HubSpot Workflow 1  ──branch on icp_fit──►  MQL + owner + call task + notification / Unqualified / no action
+SDR sets SQL by hand  ──►  HubSpot Workflow 2  ──►  deal in the Ello pipeline, contact to Opportunity
+```
+
+### Property dictionary
+| Object | Property (internal name) | Type | Values | Written by |
+|---|---|---|---|---|
+| Contact | `ello_lead_source` (new) | Select | `Clay outbound` | Table A |
+| Contact | `icp_fit` (new) | Select | `Meets criteria`, `Doesn't meet criteria` (ASCII apostrophe), `Needs review`; label = value | Table B |
+| Contact | `icp_reason` (new) | Single-line text | First failing check (for example "B3: other"), or "Meets: segment, N employees, CAC found/override" | Table B |
+| Contact | `lifecyclestage` | Standard | Lead (Table A), Marketing Qualified Lead (Workflow 1), Sales Qualified Lead (by hand), Opportunity (Workflow 2) | as listed |
+| Contact | `hs_lead_status` | Standard | `UNQUALIFIED` on Doesn't meet criteria | Workflow 1 |
+| Contact | `hubspot_owner_id` | Standard | Owner 104738324 (the only owner) | Workflow 1 rotation (not yet proven) |
+| Contact | `hs_v2_date_entered_marketingqualifiedlead` | Standard | Date the contact entered MQL; use this, not `hs_lifecyclestage_marketingqualifiedlead_date` (empty on the tested MQL) | HubSpot |
+| Company | `domain`, `name`, `linkedin_company_page` | Standard | From Table A; `name` later from Enrich Company | Table A, Table B |
+| Company | `numberofemployees` | Standard | Enrich Company employee count; empty when not found | Table B |
+| Deal | `dealname`, `pipeline`, `dealstage`, `amount`, `deal_currency_code`, `hubspot_owner_id` | Standard | See Ello pipeline and Deal amounts | Workflow 2 |
+
+Not created: the `ello_hiring_*` properties (D14).
+
+### Pipeline, segments, owner
+- Ello pipeline `4431908055`: Discovery held `6574369990` (20%), Agent set up on Free plan `6574369991` (40%), Plan agreed `6574369992` (60%), Invoice sent `6574369993` (80%), Closed won `6574369994` (100%), Closed lost `6574369995` (0%).
+- Active segments: "Needs review" (list 17, contacts, `icp_fit` is Needs review); "Parked S4 S5" (list 18, companies with a contact whose `icp_reason` starts "Parked:").
+- Associations used: deal to contact type 3; deal to company Primary type 5; contact to company Primary.
+
+### Workflows (built by hand; the service key has no workflow scope)
+| Workflow | HubSpot flow | Spec | Trigger | Re-enrollment |
+|---|---|---|---|---|
+| Ello · Clay lead → MQL | 5516174577 | `output/hubspot/workflow-1-spec.md` | `ello_lead_source` is Clay outbound AND Lead | Off |
+| Ello · SQL → deal | 5517780167 | `output/hubspot/workflow-2-spec.md` | Lifecycle stage is Sales Qualified Lead | Off |
+
+With re-enrollment off, a contact cannot be enrolled a second time, even by hand: a re-test needs a new test contact. Turning re-enrollment on re-enrolls every matching contact at once (2026-12-04: all 69).
+
+### Clay tables
+| Table | ID | Role | Column spec |
+|---|---|---|---|
+| A `nigerian-sb-leaders-enriched` | `t_0tph2n9rQy6QeygTg3r` | 250 people; 69 with `Send to HubSpot?` = true pushed to HubSpot. Company Lookup must have Include subdomains on (unset, it created 2 duplicate companies on 2026-12-04; fixed) | `output/hubspot/table-a-columns.md` |
+| B "Ello ICP Fit Check" | `t_0tphbkycgojjRSGn7W4` | Webhook table, one row per enrollment; checks B0 to B6; writes `icp_fit`, `icp_reason`, company name and employees | `output/hubspot/table-b-columns.md` |
+
+Paid columns in Table B: Enrich company (0.5 credits, catalog price), Segment AI (about 0.07 credits), CAC Claygent (not measured). A B0 stop costs 0 credits.
+
+### Dashboard
+"Ello · Week 3" (HubSpot dashboard 118202215): Clay leads by ICP fit, by lifecycle stage, that reached MQL, and Ello pipeline by stage. Spec and checked numbers: `output/hubspot/reports-spec.md`.
+
+### Test results (2026-12-04)
+All four Phase 7 cases pass (`context/crm-test-log.md`). Workflow 2 Starter branch proven on one deal.
+- Real leads: 69 Clay outbound contacts, 67 Doesn't meet criteria, 2 with no result, 0 MQL, 0 deals. Main reason: B3 other (48 on 2026-12-03). The leaders list is mostly not S1 to S3 businesses.
+- 3 hand-made test contacts (944407155947, 944408631524, 945996451037) hold every positive result.
+
+### Known gaps (carried to Week 4, see the runbook)
+- CAC Claygent returns unclear: every Meets needs CAC Override by hand (D2).
+- Segment AI is not stable for ambiguous businesses (Farmstarck: s1_retail on 4 rows, other on 1).
+- Not proven: Workflow 1 owner rotation and new notification subject; Workflow 2 deal name on a new deal, Growth and None met branches.
+- Lagos (D3) is not checked; B6 checks country only.
+- Intent for MQL (D15).

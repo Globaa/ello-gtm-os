@@ -9,6 +9,7 @@ Ello (https://ello.africa/): one handle (ello.africa/@business) customers call o
   - `icp.md` (DRAFT): five-layer ICP, not-a-fit list, open questions.
   - `personas.md` (DRAFT): owner (economic buyer), customer-facing staff (champion), social/ads runner (influencer, hypothesis).
   - `signal-matrix.md` (DRAFT): segments x personas with angles, scored signals, top five to build, workflow tracker.
+- `context/crm-design.md` (APPROVED 2026-12-03, BUILT 2026-12-04): Week 3 CRM design, decisions D1 to D16, ICP checks B0 to B6, lifecycle, Ello pipeline; "As built" holds the property dictionary, IDs, workflows, Clay tables and gaps. `context/crm-test-log.md` (DONE 2026-12-04): Phase 7 test results, record IDs only.
 - `context/positioning/`: Read before writing any pitch or comparison. `value-proposition.md`, `positioning.md`, `competitors.md` (DRAFT).
 - `context/messaging/`: Read before writing any copy. `messaging.md` (DRAFT), `facts.md` (APPROVED 2026-11-13; only source of claims for copy).
 - `context/brand-kit/`: Read before writing or designing anything public. `brand.md` (voice and key phrases; no visual identity found).
@@ -29,12 +30,13 @@ Ello (https://ello.africa/): one handle (ello.africa/@business) customers call o
   - `instagram-order-posts/workflow-spec.md` (COPY-APPROVED 2026-11-17): Workflow C, ideas #1 + #2 (Instagram DM-to-order and orders-open posts), 8 cells; 3 emails (days 0/3/8) + 1 manual Instagram DM approved.
   - `instagram-order-posts/clay-build/`: Clay build guide (beginner, Parts 0 to 10) + swimlane flow (.png/.html/.json), from `/clay-build-plan`; `exclusions.csv` (7 competitors, domain + Instagram handle, sourced; imported as the Clay `Exclusions` table, guide Part 2.3; force-added past the `*.csv` ignore rule).
   - `hiring-customer-service-rep/clay-build/`: Clay build guide (beginner, Parts 0 to 10) + swimlane flow (.png/.html/.json), from `/clay-build-plan`; `exclusions.csv` (same 7 competitors; Clay `Exclusions` table, guide Part 2.3; force-added past the `*.csv` ignore rule).
+- `output/hubspot/`: Week 3 build specs: `table-a-columns.md`, `table-b-columns.md` (Clay columns), `workflow-1-spec.md`, `workflow-2-spec.md` (+ `workflow-2-v4.json`, not postable), `reports-spec.md` (dashboard "Ello · Week 3").
 - `tools/`: scripts and tool configs (imported). Read when a task needs automation.
   - `rex/` (Clay client + `claylens/` Chrome extension, 42 files), `crawl4ai/README.md`, `agent-browser/README.md`
   - `hubspot/hubspot.py`: HubSpot API helper; reads `HUBSPOT_TOKEN` (service key, no workflow scope) from `.env`, never prints it. Portal 149830040.
 - `weekly-priorities/`: one file per ISO week (YYYY-Www.md). Read at the start of every session. Now: `2026-W48.md`.
 - `work-log/`: one file per ISO week, timestamped entries. Write after every change. Now: `2026-W49.md`.
-- Root: `README.md` (what this repo is), `.gitignore`, `.env` (empty, ignored).
+- Root: `week3-clay-hubspot-loop-runbook.md` (Week 3 runbook, Phases 0 to 8 DONE, Phase 9 in progress; "Carried to Week 4" at the end). `README.md` (what this repo is), `.gitignore`, `.env` (HubSpot service key and Clay webhook URLs; git-ignored, never committed).
 
 ## Rules
 - Cite a source for every company fact.

@@ -299,6 +299,8 @@ Done when: one deal exists at Discovery held with the right plan and amount, lin
 
 ## Phase 7: Test the four cases (workbook 1.6)
 
+Status: DONE, confirmed by Fredrick 2026-12-04. Results in `context/crm-test-log.md`, record IDs only. All four cases pass: 1 Meets (944408631524), 2 Doesn't meet (944407155947), 3 Key field missing (945996451037, Needs review, list 17, 0 paid columns), 4 Repeat event (944407155947 not re-enrolled; Table A re-run made no second contact). Case 4 found a bug, now fixed: Table A Company Lookup had Include subdomains unset and created 2 duplicate companies (deleted). Workflow 1 enrollment history screenshot taken. The optional carry-overs (deal name on a new deal, Growth and None met, notification subject, owner rotation) were not run; they move to Week 4.
+
 | Test | Expected result |
 | :---- | :---- |
 | Meets the criteria | MQL, owner, call task due in 1 business day, reason saved |
@@ -327,6 +329,8 @@ Done when: all four rows pass. You have one screenshot of enrollment history for
 
 ## Phase 8: Reports (build-along Part 5)
 
+Status: DONE, confirmed by Fredrick 2026-12-04. Dashboard "Ello · Week 3" (HubSpot dashboard 118202215) with 4 reports: the 3 above plus "Clay leads that reached MQL". All numbers match the API (16:20 UTC); see `output/hubspot/reports-spec.md`. Every positive result comes from the 3 test contacts; the 69 real leads have 0 MQL and 0 deals.
+
 Build three reports in the custom report builder and save them to a dashboard "Ello · Week 3":
 
 1. Clay leads by ICP fit. Question: does the rule let the right people through?
@@ -334,6 +338,8 @@ Build three reports in the custom report builder and save them to a dashboard "E
 3. Deals in the Ello pipeline by stage, with Amount. Question: what is in the pipeline, and where?
 
 ## Phase 9: Update the Context OS and submit
+
+Status: IN PROGRESS, 2026-12-04. Context OS updated: `context/crm-design.md` "As built" (property dictionary, pipeline and stage IDs, segments, both workflows, Clay tables, dashboard, test results, gaps); `context/docs/gtm-system.md` (status line and Step 11 "Built in Week 3" with the loop and how it differs from the design); CLAUDE.md index. Left for Fredrick: link the evidence and the updated Context OS in the Week 3 row of the Build Log. The Miro diagram is not updated.
 
 Prompt for Claude Code:
 
@@ -361,3 +367,5 @@ You do: Link the evidence and the updated Context OS in the Week 3 row of your B
 | :---- | :---- | :---- |
 | Segment answers are not stable for ambiguous businesses. Segment AI gave Farmstarck (a B2B and B2C marketplace) s1_retail on 4 rows and other on 1, from the same enrichment summary and evidence quote. One run decides Meets or Doesn't meet. | Table B rows for farmstarck.com, 3 to 4 Dec 2026 | work-log/2026-W49.md, 2026-12-04 |
 | Intent (hiring signal or reply) for MQL. Week 3 MQL is ICP fit only. | D15 | context/crm-design.md |
+| Unproven workflow steps: Workflow 2 deal name on a new deal, Growth and None met branches, Workflow 1 notification subject and owner rotation. Each needs a new test contact. | Phase 7 carry-over table | context/crm-test-log.md |
+| The CAC Claygent returns unclear, so every Meets needs CAC Override by hand (D2). Decide: fix the Claygent, or make CAC a manual review step. | Farmstarck rows, 3 to 4 Dec | work-log/2026-W49.md |

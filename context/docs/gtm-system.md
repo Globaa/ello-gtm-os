@@ -2,6 +2,8 @@
 
 Status: DRAFT, 2026-11-13. Built from `context/icp/icp.md`, `context/icp/personas.md`, `context/icp/signal-matrix.md` and the tool list in `CLAUDE.md`. Nothing here is tested: Ello has no customers yet and no signal has been run. Numbers marked "rule to test" are starting settings, not findings. INFERRED = not supported by research.
 
+**Built so far (2026-12-04):** the Clay to HubSpot to Clay ICP-fit loop (steps 5 and 11), tested in Week 3. See Step 11, "Built in Week 3", and `context/crm-design.md` "As built".
+
 **Diagram:** [Ello GTM System on Miro](https://miro.com/app/board/uXjVEOTxAuQ=/) (drawn 2026-11-13 with `/miro-gtm-flowchart`; spec in `gtm-system-flowchart.json`, layout in `gtm-system-flowchart.svg`). If this doc changes, edit the spec, rebuild, and update the board.
 
 ## The shape of the system
@@ -212,6 +214,25 @@ Starting cadence (rule to test, 4 email steps + 2 LinkedIn touches over about 14
 | Does the record match an existing company by `account_key` or phone? | Yes: merge. No: create |
 | Did a contact sign up but never get verified? | Task: help with the registration certificate; feeds the CAC-gate learning |
 | Paid plan? | Closed-won; tag the signal and angle that sourced it |
+
+### Built in Week 3 (2026-12-04): Clay to HubSpot to Clay loop
+Tested end to end on portal 149830040 (`week3-clay-hubspot-loop-runbook.md`, `context/crm-test-log.md`). The as-built detail is in `context/crm-design.md` "As built".
+
+```
+Clay Table A ──► HubSpot contact + company (Lead, ello_lead_source = Clay outbound)
+      ──► Workflow 1 webhook ──► Clay Table B (ICP fit checks B0 to B6, step 5)
+      ──► HubSpot icp_fit + icp_reason ──► Workflow 1: MQL + owner + call task / Unqualified / Needs review segment
+SDR sets SQL ──► Workflow 2: deal in the Ello pipeline (plan by employee count), contact to Opportunity
+```
+
+How it differs from the design above:
+| Design (this doc) | Week 3 build | Why |
+|---|---|---|
+| Company key `account_key` (Instagram handle or Maps place ID) | Company domain; Table A looks up by domain, Table B by the contact's email domain | Week 3 source is leaders with work emails (D14); every contact has a domain |
+| Sync via n8n | Clay HubSpot actions and a HubSpot webhook; no n8n | Enough for the test |
+| Pipeline Contacted → Replied → Signed up → Verified → Paid | Ello pipeline: Discovery held → Agent set up on Free plan → Plan agreed → Invoice sent → Closed won / lost (D13) | Deals start after a discovery call; product data is still not in HubSpot |
+| ICP fit checks Lagos, size 1 to 5, sells by enquiry | Checks domain, recruiter, competitor, country, segment S1 to S3, size up to 50, CAC (D1 to D16) | Week 3 decisions; Lagos not checked |
+| CAC not found: hold in a "not ready" view | CAC not found or unclear: Needs review; the CAC Claygent returned unclear on every test row, so a reviewer ticks CAC Override | D2; to decide in Week 4 |
 
 ## Step 12: Weekly feedback loop
 **What happens:** Every Monday, results flow back into the Context OS.
