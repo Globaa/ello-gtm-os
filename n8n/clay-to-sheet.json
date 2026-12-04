@@ -41,6 +41,7 @@
         0
       ],
       "parameters": {
+        "resource": "sheet",
         "operation": "append",
         "documentId": {
           "__rl": true,

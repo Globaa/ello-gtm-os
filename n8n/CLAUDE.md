@@ -27,6 +27,7 @@ Claude writes importable workflow JSON into this folder. Fredrick pastes it into
 - Field names from Clay, exactly: first_name, last_name, job_title, company, email, linkedin_url, fit_score.
 - Sheet columns, in order: first_name, last_name, job_title, company, email, linkedin_url, fit_score, route, reasons.
 - Map Sheets columns one by one (mappingMode defineBelow), never auto-map.
+- Always set `resource` and `operation` on Google Sheets nodes (append a row: `"resource": "sheet"`, `"operation": "append"`). Without `resource`, n8n imports the node as Document > Create, and `validate_workflow` does not catch it.
 - Name nodes for what they do ("Score and route", not "Code1").
 - Every route ends in its own node, so each branch shows on the canvas.
 - Error path and a `Runs` audit tab: not built yet (Stretch). Until then, failures show in the n8n Executions tab.
