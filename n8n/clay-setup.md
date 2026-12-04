@@ -19,7 +19,7 @@ Table B can hold more than one row per email (re-runs). The lookup returns one o
 ## 3. Send to n8n (HTTP API)
 - Method: POST. Endpoint: the n8n Test URL first, the Production URL later.
 - Headers: `Content-Type` = `application/json`.
-- Body (insert each value with `/`; text in quotes, fit_score without):
+- Body (insert each value with `/`; every value in quotes, fit_score too):
 ```
 {
   "first_name": "/First name",
@@ -28,13 +28,13 @@ Table B can hold more than one row per email (re-runs). The lookup returns one o
   "company": "/Current company",
   "email": "/Work email",
   "linkedin_url": "/<person LinkedIn URL column>",
-  "fit_score": /fit_score
+  "fit_score": "/fit_score"
 }
 ```
 - Query parameters and Response values to return: empty.
 - Run condition: `{{Send to HubSpot?}} === true` (the 69 rows that went through Table B).
   Not "fit_score is not empty": the 2 rows with no ICP result must reach n8n so they land in review.
-- If a row with an empty fit_score makes the body invalid JSON (`"fit_score": ,`), wrap it in quotes, `"fit_score": "/fit_score"`: the workflow reads "85" as 85 and an empty "" as missing.
+- Keep the quotes around fit_score. Without them, the 2 rows with a blank fit_score send `"fit_score": ,`, which is not valid JSON: Clay shows an error on those rows and the review route gets no real rows. This differs from the build brief (fit_score without quotes) on purpose: the workflow reads "85" as the number 85 and an empty "" as missing, so the row goes to review.
 
 ## Test order
 1. n8n: open the Webhook node, click Listen for test event. Clay: run column 3 on ONE row. Check the n8n Executions tab.
