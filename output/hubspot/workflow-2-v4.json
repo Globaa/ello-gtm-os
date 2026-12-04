@@ -1,0 +1,437 @@
+{
+  "_note": "DRAFT 2026-12-04 for portal 149830040. Not posted: the service key gets 403 on /automation/v4/flows. Values marked in output/hubspot/workflow-2-v4-notes.md need checking against a live v4 flow before use.",
+  "isEnabled": false,
+  "flowType": "WORKFLOW",
+  "type": "CONTACT_FLOW",
+  "objectTypeId": "0-1",
+  "name": "Ello · SQL → deal",
+  "description": "Week 3 Phase 6: SQL contact gets a deal in the Ello pipeline at Discovery held; plan and amount from the associated company's numberofemployees (D7). Amounts are annual NGN.",
+  "startActionId": "1",
+  "nextAvailableActionId": "7",
+  "enrollmentCriteria": {
+    "type": "LIST_BASED",
+    "shouldReEnroll": false,
+    "unEnrollObjectsNotMeetingCriteria": false,
+    "reEnrollmentTriggersFilterBranches": [],
+    "listFilterBranch": {
+      "filterBranchType": "OR",
+      "filterBranchOperator": "OR",
+      "filters": [],
+      "filterBranches": [
+        {
+          "filterBranchType": "AND",
+          "filterBranchOperator": "AND",
+          "filterBranches": [],
+          "filters": [
+            {
+              "filterType": "PROPERTY",
+              "property": "lifecyclestage",
+              "operation": {
+                "operationType": "ENUMERATION",
+                "operator": "IS_ANY_OF",
+                "values": [
+                  "salesqualifiedlead"
+                ],
+                "includeObjectsWithNoValueSet": false
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "actions": [
+    {
+      "type": "LIST_BRANCH",
+      "actionId": "1",
+      "listBranches": [
+        {
+          "branchName": "Starter",
+          "connection": {
+            "edgeType": "STANDARD",
+            "nextActionId": "2"
+          },
+          "filterBranch": {
+            "filterBranchType": "OR",
+            "filterBranchOperator": "OR",
+            "filters": [],
+            "filterBranches": [
+              {
+                "filterBranchType": "AND",
+                "filterBranchOperator": "AND",
+                "filters": [],
+                "filterBranches": [
+                  {
+                    "filterBranchType": "ASSOCIATION",
+                    "filterBranchOperator": "AND",
+                    "objectTypeId": "0-2",
+                    "operator": "IN_LIST",
+                    "associationCategory": "HUBSPOT_DEFINED",
+                    "associationTypeId": 1,
+                    "filterBranches": [],
+                    "filters": [
+                      {
+                        "filterType": "PROPERTY",
+                        "property": "numberofemployees",
+                        "operation": {
+                          "operationType": "NUMBER",
+                          "operator": "IS_BETWEEN",
+                          "lowerBound": 1,
+                          "upperBound": 10,
+                          "includeObjectsWithNoValueSet": false
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "branchName": "Growth",
+          "connection": {
+            "edgeType": "STANDARD",
+            "nextActionId": "3"
+          },
+          "filterBranch": {
+            "filterBranchType": "OR",
+            "filterBranchOperator": "OR",
+            "filters": [],
+            "filterBranches": [
+              {
+                "filterBranchType": "AND",
+                "filterBranchOperator": "AND",
+                "filters": [],
+                "filterBranches": [
+                  {
+                    "filterBranchType": "ASSOCIATION",
+                    "filterBranchOperator": "AND",
+                    "objectTypeId": "0-2",
+                    "operator": "IN_LIST",
+                    "associationCategory": "HUBSPOT_DEFINED",
+                    "associationTypeId": 1,
+                    "filterBranches": [],
+                    "filters": [
+                      {
+                        "filterType": "PROPERTY",
+                        "property": "numberofemployees",
+                        "operation": {
+                          "operationType": "NUMBER",
+                          "operator": "IS_BETWEEN",
+                          "lowerBound": 11,
+                          "upperBound": 50,
+                          "includeObjectsWithNoValueSet": false
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "defaultBranchName": "None met",
+      "defaultBranch": {
+        "edgeType": "STANDARD",
+        "nextActionId": "4"
+      }
+    },
+    {
+      "type": "SINGLE_CONNECTION",
+      "actionId": "2",
+      "actionTypeVersion": 0,
+      "actionTypeId": "0-14",
+      "connection": {
+        "edgeType": "STANDARD",
+        "nextActionId": "6"
+      },
+      "fields": {
+        "object_type_id": "0-3",
+        "properties": [
+          {
+            "targetProperty": "dealname",
+            "value": {
+              "type": "STATIC_VALUE",
+              "staticValue": "{{ enrolled_object.company }} · Ello Starter"
+            }
+          },
+          {
+            "targetProperty": "pipeline",
+            "value": {
+              "type": "STATIC_VALUE",
+              "staticValue": "4431908055"
+            }
+          },
+          {
+            "targetProperty": "dealstage",
+            "value": {
+              "type": "STATIC_VALUE",
+              "staticValue": "6574369990"
+            }
+          },
+          {
+            "targetProperty": "amount",
+            "value": {
+              "type": "STATIC_VALUE",
+              "staticValue": "180000"
+            }
+          },
+          {
+            "targetProperty": "deal_currency_code",
+            "value": {
+              "type": "STATIC_VALUE",
+              "staticValue": "NGN"
+            }
+          },
+          {
+            "targetProperty": "hubspot_owner_id",
+            "value": {
+              "type": "OBJECT_PROPERTY",
+              "propertyName": "hubspot_owner_id"
+            }
+          }
+        ],
+        "associations": [
+          {
+            "target": {
+              "associationCategory": "HUBSPOT_DEFINED",
+              "associationTypeId": 3
+            },
+            "value": {
+              "type": "ENROLLED_OBJECT"
+            }
+          },
+          {
+            "target": {
+              "associationCategory": "HUBSPOT_DEFINED",
+              "associationTypeId": 5
+            },
+            "value": {
+              "type": "COPY_ASSOCIATION",
+              "sourceSpecifier": {
+                "type": "ENROLLED_OBJECT"
+              },
+              "associationCategory": "HUBSPOT_DEFINED",
+              "associationTypeId": 1
+            }
+          }
+        ],
+        "use_explicit_associations": "true"
+      }
+    },
+    {
+      "type": "SINGLE_CONNECTION",
+      "actionId": "3",
+      "actionTypeVersion": 0,
+      "actionTypeId": "0-14",
+      "connection": {
+        "edgeType": "STANDARD",
+        "nextActionId": "6"
+      },
+      "fields": {
+        "object_type_id": "0-3",
+        "properties": [
+          {
+            "targetProperty": "dealname",
+            "value": {
+              "type": "STATIC_VALUE",
+              "staticValue": "{{ enrolled_object.company }} · Ello Growth"
+            }
+          },
+          {
+            "targetProperty": "pipeline",
+            "value": {
+              "type": "STATIC_VALUE",
+              "staticValue": "4431908055"
+            }
+          },
+          {
+            "targetProperty": "dealstage",
+            "value": {
+              "type": "STATIC_VALUE",
+              "staticValue": "6574369990"
+            }
+          },
+          {
+            "targetProperty": "amount",
+            "value": {
+              "type": "STATIC_VALUE",
+              "staticValue": "480000"
+            }
+          },
+          {
+            "targetProperty": "deal_currency_code",
+            "value": {
+              "type": "STATIC_VALUE",
+              "staticValue": "NGN"
+            }
+          },
+          {
+            "targetProperty": "hubspot_owner_id",
+            "value": {
+              "type": "OBJECT_PROPERTY",
+              "propertyName": "hubspot_owner_id"
+            }
+          }
+        ],
+        "associations": [
+          {
+            "target": {
+              "associationCategory": "HUBSPOT_DEFINED",
+              "associationTypeId": 3
+            },
+            "value": {
+              "type": "ENROLLED_OBJECT"
+            }
+          },
+          {
+            "target": {
+              "associationCategory": "HUBSPOT_DEFINED",
+              "associationTypeId": 5
+            },
+            "value": {
+              "type": "COPY_ASSOCIATION",
+              "sourceSpecifier": {
+                "type": "ENROLLED_OBJECT"
+              },
+              "associationCategory": "HUBSPOT_DEFINED",
+              "associationTypeId": 1
+            }
+          }
+        ],
+        "use_explicit_associations": "true"
+      }
+    },
+    {
+      "type": "SINGLE_CONNECTION",
+      "actionId": "4",
+      "actionTypeVersion": 0,
+      "actionTypeId": "0-14",
+      "connection": {
+        "edgeType": "STANDARD",
+        "nextActionId": "5"
+      },
+      "fields": {
+        "object_type_id": "0-3",
+        "properties": [
+          {
+            "targetProperty": "dealname",
+            "value": {
+              "type": "STATIC_VALUE",
+              "staticValue": "{{ enrolled_object.company }} · Ello"
+            }
+          },
+          {
+            "targetProperty": "pipeline",
+            "value": {
+              "type": "STATIC_VALUE",
+              "staticValue": "4431908055"
+            }
+          },
+          {
+            "targetProperty": "dealstage",
+            "value": {
+              "type": "STATIC_VALUE",
+              "staticValue": "6574369990"
+            }
+          },
+          {
+            "targetProperty": "deal_currency_code",
+            "value": {
+              "type": "STATIC_VALUE",
+              "staticValue": "NGN"
+            }
+          },
+          {
+            "targetProperty": "hubspot_owner_id",
+            "value": {
+              "type": "OBJECT_PROPERTY",
+              "propertyName": "hubspot_owner_id"
+            }
+          }
+        ],
+        "associations": [
+          {
+            "target": {
+              "associationCategory": "HUBSPOT_DEFINED",
+              "associationTypeId": 3
+            },
+            "value": {
+              "type": "ENROLLED_OBJECT"
+            }
+          },
+          {
+            "target": {
+              "associationCategory": "HUBSPOT_DEFINED",
+              "associationTypeId": 5
+            },
+            "value": {
+              "type": "COPY_ASSOCIATION",
+              "sourceSpecifier": {
+                "type": "ENROLLED_OBJECT"
+              },
+              "associationCategory": "HUBSPOT_DEFINED",
+              "associationTypeId": 1
+            }
+          }
+        ],
+        "use_explicit_associations": "true"
+      }
+    },
+    {
+      "type": "SINGLE_CONNECTION",
+      "actionId": "5",
+      "actionTypeVersion": 0,
+      "actionTypeId": "0-3",
+      "connection": {
+        "edgeType": "STANDARD",
+        "nextActionId": "6"
+      },
+      "fields": {
+        "task_type": "TODO",
+        "subject": "Confirm plan and amount",
+        "priority": "NONE",
+        "body": "Company size unknown or over 50 employees, so Workflow 2 set no plan or amount. Confirm the plan (Starter 1 to 10 employees, Growth 11 to 50) and add the amount to the deal.",
+        "associations": [
+          {
+            "target": {
+              "associationCategory": "HUBSPOT_DEFINED",
+              "associationTypeId": 204
+            },
+            "value": {
+              "type": "ENROLLED_OBJECT"
+            }
+          }
+        ],
+        "use_explicit_associations": "true",
+        "owner_assignment": {
+          "type": "CONTEXTUAL",
+          "property": "hubspot_owner_id"
+        },
+        "due_time": {
+          "delta": 1,
+          "timeUnit": "BUSINESS_DAYS",
+          "timeOfDay": {
+            "hour": 9,
+            "minute": 0
+          }
+        }
+      }
+    },
+    {
+      "type": "SINGLE_CONNECTION",
+      "actionId": "6",
+      "actionTypeVersion": 0,
+      "actionTypeId": "0-5",
+      "fields": {
+        "property_name": "lifecyclestage",
+        "value": {
+          "type": "STATIC_VALUE",
+          "staticValue": "opportunity"
+        }
+      }
+    }
+  ]
+}

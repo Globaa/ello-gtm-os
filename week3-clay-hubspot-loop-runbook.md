@@ -46,7 +46,7 @@ These rules come from the build-along and the two Clay and HubSpot guides.
 | HubSpot properties, pipeline, segment | Creates them through the HubSpot API | Checks them in Settings |
 | Company currency (NGN) | Cannot set it | Sets it in Account defaults |
 | Clay columns and formulas | Writes the exact configuration, or builds it with the Clay CLI if the CLI supports it | Builds or checks the columns in the Clay interface |
-| HubSpot workflows | Drafts the workflow JSON and can create it switched off (workflows API v4 is in beta) | Reviews it in the editor, tests, turns it on |
+| HubSpot workflows | Writes the click-by-click workflow spec; after you build it, checks the result through the API (records, properties, tasks, deals). Cannot create or read workflows: the service key has no workflow scope | Builds both workflows by hand in the editor, tests, turns them on |
 | Tests and evidence | Pulls records through the API and writes the test log | Takes screenshots of enrollment history |
 | Reports and dashboard | Gives the report specification | Builds them in the report builder |
 
@@ -93,9 +93,9 @@ Done when: crm-design.md has no open items, its status is APPROVED, and you know
 Claude Code cannot reach HubSpot now. The repo's .mcp.json only sets up Notion.
 
 1. In HubSpot, open the portal that Clay uses. Clay's connection is fredrick-hubspot-gtme on the toptal.com portal.
-2. Create a private app (Settings, Integrations, Private Apps). If your portal shows Service keys instead, use a service key.
-3. Give it these scopes: crm.objects.contacts.read/write, crm.objects.companies.read/write, crm.objects.deals.read/write, crm.schemas.contacts.write, crm.schemas.companies.write, crm.schemas.deals.write, crm.lists.read/write, crm.objects.owners.read, automation.
-4. Copy the token into .env as HUBSPOT_TOKEN. Do not paste it in the chat.
+2. Create a service key (this portal shows Service keys, not Private Apps).
+3. Give it these scopes: crm.objects.contacts.read/write, crm.objects.companies.read/write, crm.objects.deals.read/write, crm.schemas.contacts.write, crm.schemas.companies.write, crm.schemas.deals.write, crm.lists.read/write, crm.objects.owners.read. The key has no workflow (automation) scope, so Workflows 1 and 2 are built by hand in Phases 5 and 6.
+4. Copy the key into .env as HUBSPOT_TOKEN. Do not paste it in the chat.
 
 Prompt for Claude Code:
 
@@ -105,9 +105,9 @@ and show me the portal ID and the time zone. Do not print the token.
 Write a small helper in tools/hubspot/ that reads the token from .env and makes API calls.
 ```
 
-Done when: the portal ID matches the portal that Clay connects to. If the IDs differ, fix this first, or Clay writes to a different HubSpot.
+Done when: the portal ID is 149830040, the portal that Clay connects to. If the IDs differ, fix this first, or Clay writes to a different HubSpot.
 
-Optional: add the remote HubSpot MCP server for reading records in chat. The token covers everything in this runbook.
+Optional: add the remote HubSpot MCP server for reading records in chat. The key covers everything in this runbook except workflows.
 
 ## Phase 2: Get HubSpot ready (build-along Part 1)
 
@@ -232,14 +232,15 @@ Steps in the workflow:
 Prompt for Claude Code:
 
 ```
-Draft Workflow 1 "Ello · Clay lead → MQL" as workflows API v4 JSON from the spec in the runbook.
-Create it with isEnabled false. If the API refuses an action, tell me which one,
-and give me the click steps to add it in the editor.
+Write Workflow 1 "Ello · Clay lead → MQL" as a click-by-click spec for the HubSpot workflow editor,
+from the steps above: every trigger filter, action, field and value, in order, with the exact
+dropdown text. Save it to output/hubspot/workflow-1-spec.md. Then check through the API that
+every property, value, owner and the "Needs review" segment it uses exists.
 ```
 
 You do:
 
-1. Open the workflow in HubSpot and check each step against the spec.
+1. Build the workflow by hand in the editor from the spec. Leave it off.
 2. Enroll your one test contact by hand. Watch the row appear in Table B and fill in.
 3. Check enrollment history: the webhook says Success, the run says Completed workflow.
 4. Turn it on and choose to enroll existing contacts that meet the trigger.
@@ -270,16 +271,25 @@ A company over 50 employees fails B4, so it never becomes an SQL from this flow.
 Prompt for Claude Code:
 
 ```
-Draft Workflow 2 "Ello · SQL → deal" as v4 JSON, switched off.
+Write Workflow 2 "Ello · SQL → deal" as a click-by-click spec for the HubSpot workflow editor.
+Save it to output/hubspot/workflow-2-spec.md.
 Trigger: lifecycle stage is Sales qualified lead.
 Branch on the associated company's numberofemployees, using the Phase 6 table in the runbook.
 Each branch creates a deal in the Ello pipeline at "Discovery held", with the deal name and amount
 from the table, owner = contact owner, associated with the contact and the company.
 None met: no amount, and a task "Confirm plan and amount" for the contact owner.
 After the branches: lifecycle stage = Opportunity. Re-enrolment off.
+Check through the API that the pipeline, stage and properties it uses exist.
 ```
 
-You do: Check that each branch reads "Companies (associated)". Turn it on and enroll existing contacts.
+You do: Build the workflow by hand in the editor from the spec. Check that each branch reads "Companies (associated)". Turn it on and enroll existing contacts.
+
+Then ask Claude Code:
+
+```
+Find the deal Workflow 2 created for the test contact. Show its pipeline, stage, name, amount,
+currency, owner and associations, and the contact's lifecycle stage.
+```
 
 Done when: one deal exists at Discovery held with the right plan and amount, linked to the contact and the company. The contact is an Opportunity. The amount shows in naira.
 

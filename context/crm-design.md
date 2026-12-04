@@ -22,6 +22,7 @@ D5 to D13 added 2026-12-03 from the Phase 0 table in `week3-clay-hubspot-loop-ru
 | D13 | Ello deal pipeline with the stages and win % in "Ello pipeline" below | New |
 | D14 | **Week 3 Table A = Clay `nigerian-sb-leaders-enriched`** (`t_0tph2n9rQy6QeygTg3r`, 250 people, one row per person). Only rows with `Send to HubSpot?` = true go to HubSpot (69). Replaces the Table A part of D10 and replaces D12. Decided by Fredrick, 2026-12-03, after the leaders matched 0 of 42 hiring businesses | Yes. Week 3 runs without the hiring signal: the A checks and `ello_hiring_*` properties are not used. `Hiring Businesses` stays the Table A for Workflow B later |
 | D15 | Week 3 MQL = ICP fit only. Intent (hiring signal or reply) is deferred to Week 4. Decided by Fredrick, 2026-12-03 | Yes. An MQL in Week 3 shows fit, not buying intent |
+| D16 | Check B6 Country: Enrich Company country not Nigeria = Doesn't meet, reason "B6: outside Nigeria". Unknown country passes. Added after approval, decided by Fredrick, 2026-12-03 | Yes. New check. In Week 3 it stands in for part of D3 (Lagos only), which was check A4 on the job post and is not applied in Week 3 |
 
 ## How the two tables split the rule
 - **Table A: `nigerian-sb-leaders-enriched` (D14).** One row per person. Rows with `Send to HubSpot?` = true create the HubSpot company (by `Company domain`) and the contact (Lead, `ello_lead_source` = Clay outbound). No hiring checks in Week 3.
@@ -71,6 +72,7 @@ Gets every contact Workflow 1 enrolls. Domain: the contact's email domain (empty
 | B3 | Segment | `s1_retail`, `s2_food`, `s3_salon` (AI or `segment_override`) | AI returns `unclear` | `clinic`, `other`; **`s4_real_estate`: "Parked: real estate (S4)"; `s5_home_services`: "Parked: home and professional services (S5)"** (D4, D6) | spec lines 23, 34, 35; D4; D6 |
 | B4 | Size (D1) | 1 to 50 employees (LinkedIn Self-employed, 2-10, 11-50), or size unknown | | More than 50 employees | D1 |
 | B5 | CAC registration (D2) | `found`, or `cac_override` ticked | `not_found` or `unclear` | | spec line 40; D2 |
+| B6 | Country (D16) | Enrich Company country is Nigeria (`NG`), or unknown | | Any other country: "B6: outside Nigeria" | D16 |
 
 Order: B0 to B2 are free and run first; company enrichment and B3 run only if they pass; B4 is free; B5 (CAC Claygent, paid) runs last, only on rows not already Doesn't meet (spec line 52).
 
