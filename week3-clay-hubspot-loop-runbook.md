@@ -215,6 +215,8 @@ Done when: ICP Fit gives the right answer on five test rows that you type in by 
 
 ## Phase 5: Workflow 1, Clay lead to MQL (build-along Part 3)
 
+Status: DONE, confirmed by Fredrick 2026-12-04. Workflow 1 is built and on. All branches have run: Doesn't meet (68 contacts, lead status Unqualified) and Meets criteria on test contact 944408631524 (MQL, call task due in 1 business day, ICP reason, internal notification; Segment AI s1_retail, CAC Override ticked by the reviewer). Notification subject fixed to "New Ello MQL: [Company name]" after the test, not yet seen on a sent email. Not proven: owner rotation (the test contact's owner was set by hand); 2 of 71 Clay outbound contacts have an empty icp_fit (945299012799, its latest Table B row not finished; 945297602795). Carried: the CAC Claygent returns unclear, so every Meets needs CAC Override by hand; Segment AI is not stable for ambiguous businesses (see "Carried to Week 4").
+
 Week 3 MQL = ICP fit only (D15). A contact becomes an MQL on `icp_fit` = Meets criteria alone. Intent (hiring signal or reply) is deferred to Week 4, so Workflow 1 has no intent check.
 
 Trigger: ello_lead_source is Clay outbound AND lifecycle stage is Lead. Do not use a Form submission trigger.
@@ -255,6 +257,8 @@ lifecycle stage, owner and open tasks. Flag any contact where icp_fit is empty.
 Done when: fitting contacts are MQLs with an owner, a task due tomorrow and a reason. No contact has an empty icp_fit after 10 minutes.
 
 ## Phase 6: Workflow 2, SQL to deal (build-along Part 4)
+
+Status: DONE, confirmed by Fredrick 2026-12-04. Spec: `output/hubspot/workflow-2-spec.md`. Workflow 2 is built and on. Test contact 944408631524 set to SQL by hand at 14:40 UTC; Workflow 2 created deal 551738511559 on the Starter branch: Ello pipeline, Discovery held, 180000 NGN, owner 104738324, associated with the contact and company 476723214563 (Primary); contact moved to Opportunity. The deal name came out "Company:  · Ello Starter" (contact Company name token, empty on the test contact); renamed to "Farmstarck · Ello Starter" through the API, and the token fixed on all three branches. Carried to Phase 7: the deal name fix on a new deal, and the Growth and None met branches (not run).
 
 You do: Set one MQL to Sales qualified lead by hand. This is the SDR after a good discovery call.
 
@@ -302,6 +306,16 @@ Done when: one deal exists at Discovery held with the right plan and amount, lin
 | Key field missing (no company data, or a personal email) | Needs review segment, no guessed decision |
 | Repeat event (the same contact sent from Clay again) | No second enrollment, no duplicate task or deal |
 
+Carried from Phases 5 and 6 (2026-12-04). Use a new test contact for each: a contact already enrolled is not enrolled again while re-enrollment is off.
+
+| Check | Expected result |
+| :---- | :---- |
+| Workflow 2 deal name | Deal named "[associated company name] · Ello [plan]" on a contact whose own Company Name is empty |
+| Workflow 2 Growth branch (optional) | Company with 11 to 50 employees: "[Company] · Ello Growth", 480000 NGN |
+| Workflow 2 None met branch (optional) | Company with no Number of employees: "[Company] · Ello", no amount, task "Confirm plan and amount" |
+| Workflow 1 notification subject | "New Ello MQL: [Company name]" on the next Meets criteria contact |
+| Workflow 1 owner rotation | A Meets criteria contact with no owner gets owner 104738324 |
+
 Prompt for Claude Code:
 
 ```
@@ -340,3 +354,10 @@ You do: Link the evidence and the updated Context OS in the Week 3 row of your B
 | A record meets your criteria | The Meets criteria test contact and its ICP reason |
 | The stage moves for a reason | Workflow 1 history on one record that qualifies and one that does not |
 | Someone owns it | The owner, the call task and its due date |
+
+## Carried to Week 4
+
+| Item | Evidence | Source |
+| :---- | :---- | :---- |
+| Segment answers are not stable for ambiguous businesses. Segment AI gave Farmstarck (a B2B and B2C marketplace) s1_retail on 4 rows and other on 1, from the same enrichment summary and evidence quote. One run decides Meets or Doesn't meet. | Table B rows for farmstarck.com, 3 to 4 Dec 2026 | work-log/2026-W49.md, 2026-12-04 |
+| Intent (hiring signal or reply) for MQL. Week 3 MQL is ICP fit only. | D15 | context/crm-design.md |
