@@ -32,6 +32,8 @@ Ello (https://ello.africa/): one handle (ello.africa/@business) customers call o
   - `instagram-order-posts/clay-build/`: Clay build guide (beginner, Parts 0 to 10) + swimlane flow (.png/.html/.json), from `/clay-build-plan`; `exclusions.csv` (7 competitors, domain + Instagram handle, sourced; imported as the Clay `Exclusions` table, guide Part 2.3; force-added past the `*.csv` ignore rule).
   - `hiring-customer-service-rep/clay-build/`: Clay build guide (beginner, Parts 0 to 10) + swimlane flow (.png/.html/.json), from `/clay-build-plan`; `exclusions.csv` (same 7 competitors; Clay `Exclusions` table, guide Part 2.3; force-added past the `*.csv` ignore rule).
 - `output/hubspot/`: Week 3 build specs: `table-a-columns.md`, `table-b-columns.md` (Clay columns), `workflow-1-spec.md`, `workflow-2-spec.md` (+ `workflow-2-v4.json`, not postable), `reports-spec.md` (dashboard "Ello · Week 3").
+- `n8n/`: n8n workflows. Read n8n/CLAUDE.md before building or changing a workflow. `clay-to-sheet.json` (Week 4: Clay Table A row to Sheet "Ello Clay Leads", routes hot/other/review), `wireframe.md`.
+- `workflow.md` (DRAFT): the routing rule (fit score 70+ hot, below 70 other, missing data review), fit score mapping and the n8n flow. `architecture.md` (DRAFT): how Clay, HubSpot, n8n and the Sheet connect.
 - `tools/`: scripts and tool configs (imported). Read when a task needs automation.
   - `rex/` (Clay client + `claylens/` Chrome extension, 42 files), `crawl4ai/README.md`, `agent-browser/README.md`
   - `hubspot/hubspot.py`: HubSpot API helper; reads `HUBSPOT_TOKEN` (service key, no workflow scope) from `.env`, never prints it. Portal 149830040.
