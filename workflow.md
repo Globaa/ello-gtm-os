@@ -3,7 +3,7 @@
 Status: Week 4 n8n flow LIVE, 2026-12-04 (Active, real Clay rows run). The full 12-step outbound system is `context/docs/gtm-system.md`; the ICP checks behind the fit result are `context/crm-design.md` (B0 to B6). This file holds the routing rule each automation follows.
 
 ## Routing rule (Week 4)
-A row with a fit score of 70 or higher is hot, a row below 70 is other, and a row missing its fit score, email or company goes to review with no guessed score.
+A row with a fit score of 70 or higher is hot, 40 to 69 goes to review, below 40 is other, and a row missing its fit score, email or company goes to review with no guessed score. (Changed 2026-12-05: before, below 70 was other, so a Needs review row (50) would have landed in other. No real row had 50.)
 
 ## Fit score
 Clay Table A gets the ICP Fit result from Table B "Ello ICP Fit Check" (lookup, work email Equals Table B Email; the value sits in its own `ICP Fit Value` column) and turns it into a number (decided by Fredrick, 2026-12-04):
@@ -11,15 +11,15 @@ Clay Table A gets the ICP Fit result from Table B "Ello ICP Fit Check" (lookup, 
 | ICP Fit (Table B) | fit_score | Route |
 |---|---|---|
 | Meets criteria | 85 | hot |
-| Needs review | 50 | other |
+| Needs review | 50 | review (other before 2026-12-05) |
 | Doesn't meet criteria | 20 | other |
-| No result yet | `" "` (one space: Clay sends no request when a body input is blank) | review |
+| No result yet | `"missing"` (planned; today `" "`, which Clay treats as blank, so the row is not sent) | review |
 
 ## n8n: Clay to Sheet
 Workflow file `n8n/clay-to-sheet.json`; card `n8n/wireframe.md`.
 
 - **Trigger:** Clay Table A HTTP API column POSTs one row as JSON to the n8n Webhook, path `clay-leads`. Fields: first_name, last_name, job_title, company, email, linkedin_url, fit_score.
-- **Score and route:** a missing, empty or space-only fit_score, email or company sets route `review` and names the field in `reasons`. Clay drops empty cells, so a missing key counts as empty. A fit_score that is not a number from 0 to 100 also goes to review. Otherwise fit_score 70 or higher is `hot`, below 70 is `other`.
+- **Score and route:** a missing, empty, space-only or `missing` fit_score, email or company sets route `review` and names the field in `reasons`. Clay drops empty cells, so a missing key counts as empty. A fit_score that is not a number from 0 to 100 also goes to review. Otherwise fit_score 70 or higher is `hot`, 40 to 69 is `review`, below 40 is `other`. Live in n8n only once the updated code is pasted into the Score and route node.
 - **Log:** every row is appended to Google Sheet "Ello Clay Leads", tab `Leads` (first_name, last_name, job_title, company, email, linkedin_url, fit_score, route, reasons). Use Append is on: Clay sends rows in parallel, and without it parallel runs overwrote each other's row.
 - **Routes:**
   - `hot`: logged; ends in the Hot node. Next step (not built): Slack alert, or push to HubSpot or the sequencer.

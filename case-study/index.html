@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ello: signal-led outbound for Lagos SMB hiring</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a case study read by hiring managers; finding first, every number dated and sourced
+   IDEA an engineer's build log: step codes (1A to 3G) carried from the Miro board into every card
+   PICTURE the as-built board, plus two funnel charts that show where the leads went
+   COLOUR white ground, near-black ink, one vermilion accent for numbers and step codes
+   TYPE Inter Tight for headings, Inter for text
+   LAYOUT sticky name bar; hero text with stat tiles beneath; sections in one 1120px column, tables in scrollers */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121417);--ink:light-dark(#15171a,#eceef1);--mute:light-dark(#555b63,#a8afb8);--line:light-dark(#e3e5e8,#2b2f35);--soft:light-dark(#f5f6f7,#1a1d21);--acc:light-dark(#d4401b,#ff7a52);--bar:light-dark(#d4401b,#ff7a52);--track:light-dark(#f1e7e3,#2a1f1b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,system-ui,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0}
+h1{font-size:clamp(30px,4.6vw,50px);text-wrap:balance;max-width:20ch}
+h2{font-size:clamp(26px,3vw,34px);margin-bottom:10px}
+h3{font-size:18px;margin-bottom:6px}
+p{margin:0 0 12px;max-width:70ch}
+a{color:inherit;text-underline-offset:3px}
+img{max-width:100%;display:block}
+.wrap{max-width:1120px;margin:0 auto;padding:0 max(4vw,16px)}
+.band{padding-block:clamp(36px,5vw,64px);border-top:1px solid var(--line)}
+.lead{font-size:18px;color:var(--mute);max-width:62ch}
+.num{color:var(--acc);font-variant-numeric:tabular-nums}
+.note{font-size:14px;color:var(--mute)}
+.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;gap:18px;align-items:center;min-height:56px}
+.top b{font-family:"Inter Tight",sans-serif;font-size:17px;white-space:nowrap}
+.nav{display:flex;gap:16px;overflow-x:auto;font-size:14px;scrollbar-width:none}
+.nav a{flex:none;text-decoration:none;color:var(--mute);padding:14px 0}
+.nav a:hover,.nav a:focus-visible{color:var(--ink)}
+.hero{padding-block:clamp(36px,6vw,72px) 28px}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px 28px;margin-top:26px;font-size:15px}
+.meta div span{display:block;color:var(--mute);font-size:13px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:30px}
+.tile{background:var(--bg);padding:20px}
+.tile .big{font-family:"Inter Tight",sans-serif;font-size:clamp(38px,5vw,52px);font-weight:700;line-height:1;color:var(--acc)}
+.tile .lbl{font-weight:600;margin-top:8px}
+.tile .sub{font-size:14px;color:var(--mute);margin-top:4px}
+.dated{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:14px;font-size:14px;color:var(--mute)}
+.dated strong{color:var(--ink)}
+ul.pts{padding-left:20px;margin:0;max-width:72ch}ul.pts li{margin-bottom:10px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:28px;margin-top:18px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:600}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr.win td{font-weight:600}
+.panel{background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:18px}
+.board{border:1px solid var(--line);border-radius:8px;background:#fff}
+.board img{width:1600px;max-width:none}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--ink);border-radius:6px;text-decoration:none;font-weight:600;margin:12px 10px 0 0}
+.btn.main{background:var(--ink);color:var(--bg)}
+.btn:focus-visible,.nav a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.row-h{margin:26px 0 10px;font-weight:600}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.card{border:1px solid var(--line);border-radius:8px;padding:14px;background:var(--bg)}
+.card .code{font-family:"Inter Tight",sans-serif;font-weight:700;color:var(--acc);font-size:15px}
+.card .t{font-weight:600;margin:2px 0}
+.card .tool{font-size:12px;color:var(--mute);border:1px solid var(--line);border-radius:99px;padding:1px 8px;display:inline-block;margin-bottom:6px}
+.card .c{font-size:14px;color:var(--mute);line-height:1.45}
+.card.exit{background:var(--soft)}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:22px;margin-top:22px}
+figure{margin:0}figure img{border:1px solid var(--line);border-radius:6px}
+figcaption{font-size:14px;color:var(--mute);margin-top:8px}
+.fun{display:grid;grid-template-columns:minmax(0,1fr);gap:7px;margin-top:10px}
+.fr{display:grid;grid-template-columns:minmax(9em,15em) minmax(0,1fr) 4.5em;gap:12px;align-items:center;font-size:14px}
+.fr .tr{background:var(--track);border-radius:0 4px 4px 0;height:22px}
+.fr .b{background:var(--bar);height:100%;border-radius:0 4px 4px 0;min-width:2px}
+.fr .v{text-align:right;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.fr:hover .b{filter:brightness(1.12)}
+ol.next{padding-left:22px;max-width:74ch}ol.next li{margin-bottom:10px}ol.next li::marker{color:var(--acc);font-weight:700}
+footer{padding:28px 0 48px;font-size:14px;color:var(--mute)}
+@media(max-width:600px){table{font-size:13px}th,td{padding:8px 8px 8px 0}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;flex-direction:column;border:0;padding:3px 0}.stack td::before{content:attr(data-l);font-size:12px;color:var(--mute);font-weight:600}.fr{grid-template-columns:minmax(0,1fr) 3.5em}.fr .tr{grid-column:1/-1;grid-row:2}.top b{display:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<b>Fredrick Adams</b>
+<nav class="nav" aria-label="Sections">
+<a href="#problem">Problem</a><a href="#icp">ICP and signal</a><a href="#system">System</a><a href="#build">Build</a><a href="#decisions">Decisions</a><a href="#results">Results</a><a href="#broke">What broke</a><a href="#next">Next</a><a href="#links">Links</a>
+</nav></div></header>
+
+<main>
+<section class="hero"><div class="wrap">
+<p class="note">Ello: signal-led outbound for Lagos SMB hiring</p>
+<h1>A business that posts a customer service job has just budgeted for the work Ello's agent does.</h1>
+<p class="lead" style="margin-top:18px">Lagos customer service reps are paid about <span class="num">₦70,000 to ₦150,000</span> a month (<a href="https://www.jobberman.com/jobs/customer-service-support/lagos?page=2">Jobberman listings</a>); Ello's Starter plan is <span class="num">₦15,000</span> a month (<a href="https://ello.africa/pricing">ello.africa/pricing</a>). A business hiring that rep has already decided to pay for the work.</p>
+<p class="lead">I built an outbound system in Claude Code, Clay, HubSpot and n8n that checks every lead against a seven-step ICP rule before paying for data and routes it to hot, other or review with the reason attached. The hiring signal showed real intent but gave no reachable owners, so I proved the system end to end on a 250-person leaders list.</p>
+<div class="meta">
+<div><span>Client</span>Ello, a case study (not commissioned by Ello)</div>
+<div><span>Role</span>GTM engineer, Treford GTM Engineering capstone</div>
+<div><span>Stack</span>Claude Code, GitHub, Clay, HubSpot, n8n, Google Sheets, Miro</div>
+<div><span>Dates</span>12 Nov to 5 Dec 2026</div>
+</div>
+<div class="tiles">
+<div class="tile"><div class="big">67 of 69</div><div class="lbl">Leads rejected before any sales time was spent</div><div class="sub">1 passed, with a manual CAC override; 1 has no result</div></div>
+<div class="tile"><div class="big">353</div><div class="lbl">Records pulled</div><div class="sub">103 job posts, 250 business leaders</div></div>
+<div class="tile"><div class="big">109</div><div class="lbl">Work emails found</div><div class="sub">Of 250 leaders; 0 from 42 hiring businesses</div></div>
+</div>
+<div class="dated"><span>Counts read from Clay and HubSpot on <strong>5 Dec 2026</strong>; Google Sheet counted 4 Dec 2026.</span><span><strong>Not done yet:</strong> no emails have been sent, so there are no reply or meeting numbers.</span></div>
+</div></section>
+
+<section class="band" id="problem"><div class="wrap">
+<h2>Problem: the buyers live on Instagram and WhatsApp, not in data tools</h2>
+<ul class="pts">
+<li><strong>What Ello sells.</strong> One handle (ello.africa/@business) that customers call or chat with from a browser. An AI agent answers, takes orders and books. Plans are Free, ₦15,000 and ₦40,000 a month (<a href="https://ello.africa/pricing">pricing page</a>, checked 12 Nov 2026).</li>
+<li><strong>Who it sells to.</strong> Nigerian small businesses, Lagos first: retail and social commerce, then food, then salons.</li>
+<li><strong>Hard to reach.</strong> Over half of 250 surveyed Nigerian e-commerce small businesses sell only through Facebook, Instagram and WhatsApp (<a href="https://www.gsma.com/mobilefordevelopment/resources/webinar-e-commerce-in-nigeria-unleashing-the-opportunity-for-msmes/">GSMA, 2023</a>). Few have a website, a LinkedIn page or a work email.</li>
+<li><strong>Must be registered.</strong> "We verify every business before it can go live" (<a href="https://ello.africa/terms">Ello terms</a>), so a lead that is not CAC registered is not a lead.</li>
+<li><strong>No proof yet.</strong> The site names no customers, so outreach has to lean on timing and product facts, not case studies.</li>
+</ul>
+</div></section>
+
+<section class="band" id="icp"><div class="wrap">
+<h2>ICP and signal: three signals scored, the hiring signal chosen</h2>
+<div class="two">
+<div>
+<h3>ICP layers</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Layer</th><th>Fit</th></tr></thead><tbody>
+<tr><td data-l="Layer">Firmographic</td><td data-l="Fit">Nigeria, Lagos first; 1 to 50 staff for the test; retail, food or salon; CAC registered</td></tr>
+<tr><td data-l="Layer">Technographic</td><td data-l="Fit">Sells on Instagram, WhatsApp or a storefront; owner's personal number is the contact point</td></tr>
+<tr><td data-l="Layer">Intent</td><td data-l="Fit">Hiring a customer service or order-taking rep; DM-to-order posts; click-to-WhatsApp ads</td></tr>
+<tr><td data-l="Layer">Persona</td><td data-l="Fit">Owner buys; the person answering customers champions</td></tr>
+<tr><td data-l="Layer">Readiness</td><td data-l="Fit">Registration certificate, a price list and a place to put the link</td></tr>
+</tbody></table></div>
+<p class="note" style="margin-top:8px">Source: context/icp/icp.md in the repo.</p>
+</div>
+<div>
+<h3>Buying group and order of contact</h3>
+<ul class="pts">
+<li><strong>Economic buyer: the owner or founder.</strong> Contacted first, one contact per business by default.</li>
+<li><strong>Champion: the person who answers customers.</strong> The customer service or order-taking rep, often the very role being hired.</li>
+<li><strong>Influencer (hypothesis): whoever runs the Instagram page and ads.</strong> No role evidence yet, so not contacted.</li>
+</ul>
+<h3 style="margin-top:18px">Public evidence</h3>
+<ul class="pts">
+<li>Rep pay of ₦70,000 to ₦150,000 a month, including a Lagos takeout and a bakery hiring for orders: <a href="https://www.jobberman.com/jobs/customer-service-support/lagos?page=2">Jobberman</a></li>
+<li>WhatsApp's Nigeria campaign promotes ads that click to WhatsApp: <a href="https://brandspurng.com/2026/09/07/whatsapp-spotlights-nigerian-small-businesses-in-power-your-hustle-with-whatsapp-business-campaign/">BrandSpur</a></li>
+<li>Social-only selling: <a href="https://www.gsma.com/mobilefordevelopment/resources/webinar-e-commerce-in-nigeria-unleashing-the-opportunity-for-msmes/">GSMA</a>. Verification before going live: <a href="https://ello.africa/terms">Ello terms</a></li>
+</ul>
+</div>
+</div>
+<h3 style="margin-top:30px">Signal matrix</h3>
+<div class="scroll"><table>
+<thead><tr><th>Signal</th><th class="n">Reason</th><th class="n">Volume</th><th class="n">Data</th><th class="n">Story</th><th class="n">Score</th><th>What happened</th></tr></thead>
+<tbody>
+<tr class="win"><td>Lagos businesses hiring a customer service rep (last 30 days)</td><td class="n">3</td><td class="n">2</td><td class="n">2</td><td class="n">3</td><td class="n num">10 of 12</td><td>Chosen and built in Week 2</td></tr>
+<tr><td>Instagram vendors who take orders by DM</td><td class="n">3</td><td class="n">3</td><td class="n">3</td><td class="n">3</td><td class="n">12 of 12</td><td>Not built: Instagram gave handles, not contact details</td></tr>
+<tr><td>Nigerian business leaders who hired for a customer service role (last 6 months)</td><td class="n">2</td><td class="n">2</td><td class="n">3</td><td class="n">2</td><td class="n">9 of 12</td><td>Built in Week 3 when hiring businesses had no reachable owner. Scored after the run: 109 of 250 had a work email, but a past hire is weaker timing than an open post</td></tr>
+</tbody></table></div>
+<p class="note" style="margin-top:8px">First two rows scored in the signal matrix (12 Nov 2026), the third on 5 Dec 2026; rated high, medium or low and shown here as 3, 2 or 1. The hiring signal won over a higher paper score because company contact details were far easier to source than anything past an Instagram handle.</p>
+</div></section>
+
+<section class="band" id="system"><div class="wrap">
+<h2>System: three rows from signal to CRM, with live counts on every box</h2>
+<p>Row 1 finds and enriches leads, row 2 runs the ICP checks and creates people in HubSpot, row 3 hands off to the CRM workflows and the n8n router. White boxes are leads that were dropped, held or not built yet. Scroll sideways on a phone.</p>
+<div class="scroll board"><img src="images/system-board.svg" alt="As-built flow chart: signal and enrichment steps 1A to 1G, ICP checks 2A to 2G, CRM handoff and n8n routing 3A to 3G, with counts on each box" width="1600" height="1108"></div>
+<a class="btn main" href="https://miro.com/app/board/uXjVEGWf3h0=/">Open the live Miro board</a>
+</div></section>
+
+<section class="band" id="build"><div class="wrap">
+<h2>Build: free checks first, paid data only for rows that can still pass</h2>
+<p>That rule holds inside the ICP check (row 2). The leaders list broke it: all 250 were enriched before any check ran (see What broke). Each card matches a box on the board. Counts were read from Clay and HubSpot on 5 Dec 2026, apart from the Sheet (4 Dec).</p>
+<div id="cards"></div>
+<div class="shots">
+<figure><img src="images/clay-workbook.jpg" alt="Clay workbook overview with sources and tables" loading="lazy"><figcaption>Clay workbook: two signal sources feed Job Posts and Hiring Businesses; the leaders CSV and the HubSpot webhook feed the loop tables.</figcaption></figure>
+<figure><img src="images/clay-job-posts.jpg" alt="Job Posts table with employer and URL columns blurred" loading="lazy"><figcaption>1B to 1C: 103 job posts with free title, Lagos and recruiter checks (employers blurred).</figcaption></figure>
+<figure><img src="images/clay-leaders-workflow.jpg" alt="Clay workflow: enrich person, then work email waterfall only when no email is found" loading="lazy"><figcaption>1F: Enrich person, then the work email step runs only when no email was found.</figcaption></figure>
+<figure><img src="images/clay-table-a-hubspot.jpg" alt="Table A columns creating HubSpot companies and contacts, ICP fit and HTTP 200" loading="lazy"><figcaption>2A and 3C: Table A creates the company and contact in HubSpot, reads ICP fit back and posts each row to n8n.</figcaption></figure>
+<figure><img src="images/clay-table-b-checks.jpg" alt="Table B with CAC override, ICP fit and ICP reason columns" loading="lazy"><figcaption>2C to 2F: Table B runs checks B0 to B6; CAC only runs when everything else passes, and a reviewer can override it.</figcaption></figure>
+<figure><img src="images/clay-exclusions.jpg" alt="Exclusions table of seven competitors with domains and Instagram handles" loading="lazy"><figcaption>2C: seven competitors blocked by domain and Instagram handle, each with a source.</figcaption></figure>
+<figure><img src="images/hubspot-workflow-2.jpg" alt="HubSpot workflow Ello SQL to deal with Starter, Growth and None met branches, enrollment history blurred" loading="lazy"><figcaption>3B: Workflow 2 is on. A deal is created at Discovery held, priced from company size, with the 4 Dec test run in its history.</figcaption></figure>
+<figure><img src="images/n8n-executions.jpg" alt="n8n executions tab showing successful runs on 4 December" loading="lazy"><figcaption>3D to 3F: n8n executions on 4 Dec, each Webhook, Score and route, Log to Leads tab, then Route.</figcaption></figure>
+</div>
+</div></section>
+
+<section class="band" id="decisions"><div class="wrap">
+<h2>Decisions: every rule has a cost, written down</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>Decision</th><th>Why</th><th>Trade-off</th></tr></thead><tbody id="dec"></tbody></table></div>
+</div></section>
+
+<section class="band" id="results"><div class="wrap">
+<h2>Results: the system works; the lists were the wrong businesses</h2>
+<p>Of 69 real leaders checked, 67 failed the ICP. 49 of those were "other" businesses, mostly not retail, food or salons. One passed, and only with a manual registration override.</p>
+<div class="two">
+<div class="panel"><h3>Signal 1: hiring posts</h3><div class="fun" id="f1"></div></div>
+<div class="panel"><h3>Signal 2: business leaders</h3><div class="fun" id="f2"></div></div>
+</div>
+</div></section>
+
+<section class="band" id="broke"><div class="wrap">
+<h2>What broke, and the fix</h2>
+<p>The six that taught the most. All thirteen are in the repo, in case-study/what-broke.md.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Bug</th><th>Symptom</th><th>Fix</th></tr></thead><tbody id="bugs"></tbody></table></div>
+<figure style="margin-top:22px"><img src="images/clay-fit-score-blank.jpg" alt="Clay HTTP API cell showing Some inputs missing: fit_score is blank" loading="lazy" style="max-width:720px"><figcaption>Open bug: Clay refuses to send a row when a body field is blank, so the lead with no ICP result never reached n8n's review route.</figcaption></figure>
+</div></section>
+
+<section class="band" id="next"><div class="wrap">
+<h2>What I would do next</h2>
+<ol class="next">
+<li>Run the domain and segment checks before people enrichment, so credits go only to leads that can still pass. The leaders run enriched all 250 people before any check.</li>
+<li>Find the 4 or 5 rows lost between Clay and the Sheet in n8n's executions, and add a rate limit to Clay's HTTP column.</li>
+<li>Make fit_score return the word "missing" instead of a blank, so leads with no result reach the review route.</li>
+<li>Decide the CAC check: fix the Claygent or make registration a manual review step, since it returned "unclear" on 2 of 2 runs.</li>
+<li>Re-run the hiring signal on a source that gives small Lagos businesses with an owner's contact, with written approval where a site requires it.</li>
+<li>Add a Slack alert on every n8n failure path and a run log tab.</li>
+<li>Pick a sequencer, add one "Ready to contact?" gate, and send the three approved emails to Meets leads.</li>
+<li>Prove Workflow 1 owner rotation and the Growth and None met deal branches with new test contacts.</li>
+</ol>
+</div></section>
+
+<section class="band" id="links"><div class="wrap">
+<h2>Links</h2>
+<a class="btn main" href="https://miro.com/app/board/uXjVEGWf3h0=/">Miro: as-built board</a>
+<a class="btn" href="https://miro.com/app/board/uXjVEOTxAuQ=/">Miro: design board</a>
+<a class="btn" href="https://github.com/Globaa/ello-gtm-os">GitHub repo</a>
+<a class="btn" href="#links">[LINK: LinkedIn profile]</a>
+</div></section>
+</main>
+<footer><div class="wrap">Fredrick Adams. Ello case study for the Treford GTM Engineering capstone; not commissioned by or affiliated with Ello. Prospect names, emails and company domains are blurred in every screenshot.</div></footer>
+
+<script>
+{
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rows = [
+  ['Row 1: signal and enrichment', [
+    ['1A','Context OS','Claude Code, GitHub','ICP, personas, research; 3 signals scored'],
+    ['1B','Signal 1: hiring posts','Clay','Find Jobs 53 + Jobberman CSV 50 = 103 job posts'],
+    ['1C','Free post checks','Clay','Title, Lagos, recruiter: 55 of 103 pass'],
+    ['1D','Hiring businesses','Clay','42 businesses, 41 pass gates; Segment AI puts 1 in retail, food or salon'],
+    ['1E','Work email?','Clay','0 of 42 hiring businesses: signal 1 parked', true],
+    ['1F','Signal 2: leaders','Clay','250 Nigerian SMB leaders; Enrich person, then work email, on 2 Dec'],
+    ['1G','Domain match check','Clay','109 with a work email; 69 on the company domain sent on; 181 not sent']]],
+  ['Row 2: ICP decisions and people', [
+    ['2A','Create in HubSpot','Clay, HubSpot','69 companies and contacts, 0 duplicates'],
+    ['2B','Workflow 1 webhook','HubSpot','Record ID and email to Table B: 145 rows'],
+    ['2C','Free checks B0 to B2','Clay','Domain, recruiter name, competitor list: 0 credits'],
+    ['2D','Paid checks B3, B4, B6','Clay','Enrich company and Segment AI, then size and country'],
+    ['2E','CAC check B5','Clay','Claygent ran 2 times, unclear both times; manual override'],
+    ['2F','ICP fit?','Clay','67 Doesn\'t meet: other 49, outside Nigeria 7, recruiter 6, real estate parked 4, clinic 1', true],
+    ['2G','Meets','Clay, HubSpot','1, with a manual CAC override; 1 more has no result']]],
+  ['Row 3: CRM handoff, n8n and sequence', [
+    ['3A','Workflow 1: MQL','HubSpot','Owner, call task and alert: 0 real, 1 test'],
+    ['3B','Workflow 2: deal','HubSpot','SQL set by hand: 1 test deal, ₦180,000 Starter'],
+    ['3C','fit_score to n8n','Clay','85 / 50 / 20; 68 rows sent with HTTP 200'],
+    ['3D','Score and route','n8n','70 or more hot, 40 to 69 review, below 40 other; missing data to review'],
+    ['3E','Log to Sheet','n8n, Google Sheets','64 real rows on 4 Dec; 4 or 5 rows lost (open)'],
+    ['3F','Route?','n8n','Hot 1, other 62, review 1', true],
+    ['3G','Sequence','Not built','3 emails approved, 0 sent', true]]]
+];
+document.getElementById('cards').innerHTML = rows.map(([h, cs]) =>
+  `<div class="row-h">${esc(h)}</div><div class="cards">` + cs.map(([code, t, tool, c, exit]) =>
+  `<div class="card${exit ? ' exit' : ''}"><div class="code">${esc(code)}</div><div class="t">${esc(t)}</div><span class="tool">${esc(tool)}</span><div class="c">${esc(c)}</div></div>`).join('') + '</div>').join('');
+
+const dec = [
+  ['Build the hiring signal, not Instagram DM-to-order', 'Company contact details were easier to source than anything past an Instagram handle', 'Job boards are full of large employers and recruiters: 1 of 42 hiring businesses was in a target segment'],
+  ['Import 50 Jobberman posts next to Clay Find Jobs', 'Find Jobs covered all of Nigeria; only 21 of its 53 posts were in Lagos', 'Jobberman\'s terms (clause 22) bar scraping without written approval; future runs need approval or another source'],
+  ['Prove the loop on a 250-person leaders list', 'The leaders matched 0 of 42 hiring businesses, and hiring businesses had 0 work emails', 'Weeks 3 and 4 have no hiring timing: an MQL shows fit only'],
+  ['Free checks before paid enrichment, CAC last', 'A row that stops at the domain check costs 0 credits', 'More columns and run conditions to keep in step'],
+  ['Never guess: missing domain, unclear segment or unclear CAC goes to review', 'A wrong "Meets" sends a sales call to the wrong business', 'Every Meets so far needed a person to tick the CAC override'],
+  ['Fit score 85 / 50 / 20: hot at 70 or more, review at 40 to 69, other below 40', 'Gives n8n one number to route on', 'Until 5 Dec, Needs review (50) fell into "other", which broke the never-guess rule; no real row had 50, and the band is now fixed'],
+  ['Re-enrolment off on both HubSpot workflows', 'Turning it on once re-enrolled all 69 contacts and re-ran their paid checks', 'A hand edit does not re-run the workflow; each re-test needs a new test contact'],
+  ['Deal amount from company size: 1 to 10 staff Starter ₦180,000, 11 to 50 Growth ₦480,000', 'Monthly plan price times 12, from the pricing page', 'Unknown size gets no amount and a task to confirm the plan']
+];
+document.getElementById('dec').innerHTML = dec.map(r => '<tr>' + r.map((c, i) => `<td data-l="${['Decision','Why','Trade-off'][i]}">${esc(c)}</td>`).join('') + '</tr>').join('');
+
+const bugs = [
+  ['Enriched all 250 leaders before the free checks', 'Paid for person and work email data on all 250 before any ICP check ran; 67 of the 69 checked then failed', 'Next run: domain and segment checks before people enrichment'],
+  ['Parallel n8n runs', '3 runs succeeded but only 1 row reached the Sheet. Another builder in the cohort hit the same bug', 'Turned on Use Append'],
+  ['Re-enrolment switched on for one re-run', 'All 69 contacts re-enrolled at once and re-ran their paid checks', 'Switched off again; new test contacts for re-tests'],
+  ['Segment AI not stable', 'The same business came back retail 4 times and "other" once', 'Segment override column; open'],
+  ['Blank body field in Clay', 'Clay sends nothing when an input is blank, so the no-result lead never reached review', 'Open: return "missing" from fit_score; n8n already treats "missing" as missing'],
+  ['Rows lost between Clay and the Sheet', '68 sent with HTTP 200, 64 real rows in the Sheet', 'Open: check n8n executions, add a rate limit']
+];
+document.getElementById('bugs').innerHTML = bugs.map(r => '<tr>' + r.map((c, i) => `<td data-l="${['Bug','Symptom','Fix'][i]}">${esc(c)}</td>`).join('') + '</tr>').join('');
+
+const bar = (id, data, unit) => {
+  const max = Math.max(...data.map(d => d[1]));
+  document.getElementById(id).innerHTML = data.map(([l, v, tip]) =>
+    `<div class="fr" title="${esc(tip || l)}: ${esc(v)}${unit || ''}"><span>${esc(l)}</span><div class="tr"><div class="b" style="width:${max ? (v / max * 100).toFixed(1) : 0}%"></div></div><span class="v">${esc(v)}</span></div>`).join('');
+};
+bar('f1', [['Job posts pulled', 103], ['Pass free post checks', 55], ['Hiring businesses', 42], ['Pass business gates', 41], ['In a target segment', 1], ['Work emails found', 0]]);
+bar('f2', [['Leaders pulled', 250], ['With a work email', 109], ['Domain match, in HubSpot', 69], ['Meet the ICP', 1, 'Meet the ICP (manual CAC override)'], ['Became MQL', 0], ['Emails sent', 0]]);
+}
+</script>
+</body>
+</html>

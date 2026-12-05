@@ -1,0 +1,423 @@
+{
+  "title": "Ello: as-built outbound system (Workflow B)",
+  "subtitle": "Live counts from Clay and HubSpot on 5 Dec 2026; Sheet counted 4 Dec 2026. Ello case study, not commissioned by Ello. Key: purple = step, yellow diamond = decision, blue = result, white = dropped, held or not built. Counts on boxes are live.",
+  "rows": [
+    {
+      "title": "Signal and enrichment",
+      "direction": "ltr",
+      "columns": [
+        "1A",
+        "1B",
+        "1C",
+        "1D",
+        "1E",
+        "1F",
+        "1G"
+      ]
+    },
+    {
+      "title": "ICP decisions and people",
+      "direction": "rtl",
+      "columns": [
+        "2A",
+        "2B",
+        "2C",
+        "2D",
+        "2E",
+        "2F",
+        [
+          "rev",
+          "2G"
+        ]
+      ]
+    },
+    {
+      "title": "CRM handoff, n8n and sequence",
+      "direction": "ltr",
+      "columns": [
+        "3A",
+        "3B",
+        "3C",
+        "3D",
+        "3E",
+        "3F",
+        [
+          "hot",
+          "other",
+          "review"
+        ],
+        "3G"
+      ]
+    }
+  ],
+  "nodes": {
+    "1A": {
+      "kind": "start",
+      "title": "Context OS",
+      "sub": [
+        "ICP, personas, research",
+        "3 signals scored"
+      ],
+      "tools": [
+        "claude_code",
+        "github"
+      ]
+    },
+    "ig": {
+      "kind": "exit",
+      "title": "Signal 3 not built",
+      "sub": [
+        "Instagram DM-to-order",
+        "12 of 12 on paper",
+        "handles, no contacts"
+      ],
+      "below": "1A"
+    },
+    "1B": {
+      "kind": "step",
+      "title": "Signal 1: hiring posts",
+      "sub": [
+        "Find Jobs: 53",
+        "Jobberman CSV: 50",
+        "103 job posts"
+      ],
+      "tools": [
+        "clay"
+      ]
+    },
+    "1C": {
+      "kind": "step",
+      "title": "Free post checks",
+      "sub": [
+        "Title, Lagos, recruiter",
+        "55 of 103 pass"
+      ],
+      "tools": [
+        "clay"
+      ]
+    },
+    "1D": {
+      "kind": "step",
+      "title": "Hiring businesses",
+      "sub": [
+        "42 businesses",
+        "41 pass gates",
+        "Segment AI: 1 in S1 to S3"
+      ],
+      "tools": [
+        "clay"
+      ]
+    },
+    "1E": {
+      "kind": "decision",
+      "title": "Work email?"
+    },
+    "park": {
+      "kind": "exit",
+      "title": "Signal 1 parked",
+      "sub": "0 work emails of 42",
+      "below": "1E"
+    },
+    "1F": {
+      "kind": "step",
+      "title": "Signal 2: leaders",
+      "sub": [
+        "250 Nigerian SMB leaders",
+        "Enrich person + email",
+        "Run on 2 Dec"
+      ],
+      "tools": [
+        "clay"
+      ]
+    },
+    "1G": {
+      "kind": "step",
+      "title": "Domain match check",
+      "sub": [
+        "109 with work email",
+        "69 match company domain",
+        "181 not sent"
+      ],
+      "tools": [
+        "clay"
+      ]
+    },
+    "2A": {
+      "kind": "step",
+      "title": "Create in HubSpot",
+      "sub": [
+        "69 companies + contacts",
+        "0 duplicates"
+      ],
+      "tools": [
+        "clay",
+        "hubspot"
+      ]
+    },
+    "2B": {
+      "kind": "step",
+      "title": "Workflow 1 webhook",
+      "sub": [
+        "Record ID + email",
+        "145 Table B rows"
+      ],
+      "tools": [
+        "hubspot"
+      ]
+    },
+    "2C": {
+      "kind": "step",
+      "title": "Free checks B0 to B2",
+      "sub": [
+        "Domain, recruiter, competitor",
+        "0 credits"
+      ],
+      "tools": [
+        "clay"
+      ]
+    },
+    "2D": {
+      "kind": "step",
+      "title": "Paid checks B3 B4 B6",
+      "sub": [
+        "Enrich company, Segment AI",
+        "Size, country"
+      ],
+      "tools": [
+        "clay"
+      ]
+    },
+    "2E": {
+      "kind": "step",
+      "title": "CAC check B5",
+      "sub": [
+        "Claygent: 2 runs, 2 unclear",
+        "Manual override"
+      ],
+      "tools": [
+        "clay"
+      ]
+    },
+    "2F": {
+      "kind": "decision",
+      "title": "ICP fit?"
+    },
+    "drop": {
+      "kind": "exit",
+      "title": "Doesn't meet: 67",
+      "sub": [
+        "B3 other 49",
+        "B6 outside Nigeria 7",
+        "B1 recruiter 6",
+        "S4 parked 4",
+        "B3 clinic 1"
+      ],
+      "below": "2F"
+    },
+    "2G": {
+      "kind": "branch",
+      "title": "Meets: 1",
+      "sub": "Manual CAC override"
+    },
+    "rev": {
+      "kind": "exit",
+      "title": "No result: 1",
+      "sub": "Routed to review"
+    },
+    "3A": {
+      "kind": "step",
+      "title": "Workflow 1: MQL",
+      "sub": [
+        "Owner, call task, alert",
+        "0 real, 1 test"
+      ],
+      "tools": [
+        "hubspot"
+      ]
+    },
+    "3B": {
+      "kind": "step",
+      "title": "Workflow 2: deal",
+      "sub": [
+        "SQL set by hand",
+        "1 test deal, NGN 180,000"
+      ],
+      "tools": [
+        "hubspot"
+      ]
+    },
+    "3C": {
+      "kind": "step",
+      "title": "fit_score to n8n",
+      "sub": [
+        "85 / 50 / 20",
+        "68 sent, HTTP 200"
+      ],
+      "tools": [
+        "clay"
+      ]
+    },
+    "3D": {
+      "kind": "step",
+      "title": "Score and route",
+      "sub": [
+        "70+ hot, 40 to 69 review",
+        "Below 40 other, gaps review"
+      ],
+      "tools": [
+        "n8n"
+      ]
+    },
+    "3E": {
+      "kind": "step",
+      "title": "Log to Sheet",
+      "sub": [
+        "64 real rows",
+        "4 to 5 rows lost (open)"
+      ],
+      "tools": [
+        "n8n"
+      ]
+    },
+    "3F": {
+      "kind": "decision",
+      "title": "Route?"
+    },
+    "hot": {
+      "kind": "branch",
+      "title": "Hot: 1"
+    },
+    "other": {
+      "kind": "branch",
+      "title": "Other: 62"
+    },
+    "review": {
+      "kind": "branch",
+      "title": "Review: 1"
+    },
+    "3G": {
+      "kind": "exit",
+      "title": "Sequence",
+      "sub": [
+        "3 emails approved",
+        "Not built, 0 sent"
+      ],
+      "align": "bottom"
+    }
+  },
+  "edges": [
+    [
+      "1A",
+      "1B"
+    ],
+    [
+      "1B",
+      "1C"
+    ],
+    [
+      "1C",
+      "1D"
+    ],
+    [
+      "1D",
+      "1E"
+    ],
+    [
+      "1E",
+      "park",
+      "No"
+    ],
+    [
+      "1E",
+      "1F",
+      "Switch"
+    ],
+    [
+      "1F",
+      "1G"
+    ],
+    [
+      "1G",
+      "2A"
+    ],
+    [
+      "2A",
+      "2B"
+    ],
+    [
+      "2B",
+      "2C"
+    ],
+    [
+      "2C",
+      "2D"
+    ],
+    [
+      "2D",
+      "2E"
+    ],
+    [
+      "2E",
+      "2F"
+    ],
+    [
+      "2F",
+      "drop",
+      "67"
+    ],
+    [
+      "2F",
+      "2G"
+    ],
+    [
+      "2F",
+      "rev"
+    ],
+    [
+      "2G",
+      "3A"
+    ],
+    [
+      "3A",
+      "3B"
+    ],
+    [
+      "3B",
+      "3C",
+      "Week 4"
+    ],
+    [
+      "3C",
+      "3D"
+    ],
+    [
+      "3D",
+      "3E"
+    ],
+    [
+      "3E",
+      "3F"
+    ],
+    [
+      "3F",
+      "hot"
+    ],
+    [
+      "3F",
+      "other"
+    ],
+    [
+      "3F",
+      "review"
+    ],
+    [
+      "hot",
+      "3G"
+    ]
+  ],
+  "loop": {
+    "from": "3G",
+    "to": "1A",
+    "label": "Weekly re-run: results update the Context OS"
+  }
+}
