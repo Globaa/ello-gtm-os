@@ -1,61 +1,96 @@
-# Loom script: Ello GTM build walkthrough (5 minutes)
+# Loom script: Ello case study walkthrough (5 minutes)
 
-Status: DRAFT, 2026-12-05. For Fredrick to record. About 640 spoken words: about 4.5 minutes at a steady pace, plus time for switching screens.
-Sources: `work-log/2026-W46.md` to `2026-W49.md`, `workflow.md`, `architecture.md`, `context/crm-design.md`, `context/crm-test-log.md`. Every number below comes from those files.
+Status: DRAFT, 5 Dec 2026. Copy of `case-study/loom-script.md` (the brief's Task 4 file); edit that one and copy it here. Replaces the earlier 640-word draft that was in this file.
+Follows the order of the case study page: https://claude.ai/artifact/Ea7C7Jsig8dkZeq4PTiLix
+Counts were read from Clay and HubSpot on 5 Dec 2026; the Sheet was counted on 4 Dec 2026. Say the date once, in the stat tiles beat.
 
-## Before you hit record
-- Open these tabs in this order, logged in: VS Code on this repo, Miro board "Ello GTM System", the Workflow B spec, Clay (`nigerian-sb-leaders-enriched` and `Ello ICP Fit Check`), HubSpot (Workflow 1, Workflow 2, dashboard "Ello · Week 3"), n8n "Ello: Clay to Sheet", Google Sheet "Ello Clay Leads", Notion "Ello GTM OS".
-- Privacy: real leads' names and emails show in Clay, HubSpot contact lists and the Sheet. Hide or filter those columns, or show only the test rows (Farmstarck test contacts, example.com rows). Never open `.env`.
-- n8n: show the canvas, not the webhook URL or credentials panel.
-- Close Slack and email notifications. Loom at 1080p, camera bubble bottom left.
-- Practice once with a timer. If you run long, cut the lines marked (cut if long).
+Pace: about 150 words a minute. Each beat lists what is on screen and the words to say. Times are cumulative.
 
-## Script
+## Before you record (privacy checklist)
 
-### 0:00 to 0:20 · Intro
-**Screen:** VS Code, repo open, CLAUDE.md visible.
-> Hi, I'm Fredrick. This is the GTM system I built for Ello, a tool that gives Nigerian small businesses one handle where customers call or chat with an AI agent. In five minutes I'll show the whole build: the context, the campaigns, the Clay and HubSpot loop, and the n8n routing on top.
+- Use a browser profile with no other tabs, bookmarks bar hidden, notifications off.
+- n8n: show the executions list and the node canvas. Open the output panel only on a test row, never on a real lead. Names and emails sit in the item data.
+- HubSpot: on Workflow 2, keep the enrollment history closed or show only the test contact. Do not open the Contacts list.
+- Clay: never open the HTTP API column settings. The n8n webhook URL is visible there.
+- Do not trigger any sequencer or send any email.
+- Zoom the browser to 110 to 125% so text reads in the Loom player.
 
-### 0:20 to 1:00 · Week 1: the Context OS
-**Screen:** scroll the folder tree, then open `context/icp/icp.md` and `context/icp/signal-matrix.md`.
-> Everything lives in this repo, and Claude Code works from it. CLAUDE.md is the map: what each folder holds and the rules, like cite a source for every fact and never invent numbers.
-> I started with research on Ello, its customers, competitors and market, all sourced. From that I wrote the ICP, three personas and a signal matrix: five segments, three personas, and the signals that show a business needs Ello now, like posting "DM to order" on Instagram or hiring a customer service rep.
+## 0:00 to 0:25 · Hook: the timing insight
 
-**Screen:** Miro board "Ello GTM System".
-> This is the full outbound system as a flow chart: twelve steps from signal to CRM, with every decision point.
+Screen: case study page, hero section.
 
-### 1:00 to 1:40 · Week 1 and 2: campaigns and specs
-**Screen:** `output/campaigns/campaign-strategy.md`, then the Workflow B spec copy section.
-> Next, twenty ranked campaign ideas. I built two of them into full workflow specs: Workflow B, businesses hiring a customer service rep, and Workflow C, Instagram order posts. Each spec has the routing matrix, an angle per cell, the variables contract and the cadence. The copy, three emails each, only came after the structure was approved, and only from claims in an approved facts file.
+> A business that posts a customer service job has just budgeted for the work Ello's agent does. In Lagos that rep costs about seventy to a hundred and fifty thousand naira a month, from Jobberman listings. Ello's Starter plan is fifteen thousand. So I built an outbound system that finds those businesses, checks them against Ello's ICP before spending on data, and routes every lead with a reason attached.
 
-**Screen:** a Clay build guide flow PNG. (cut if long)
-> Each spec also has a step-by-step Clay build guide with a flow diagram.
+## 0:25 to 0:45 · Stat tiles and what is not done
 
-### 1:40 to 2:10 · Week 2: first Clay run
-**Screen:** Clay `Job Posts` table.
-> In Week 2 I ran Workflow B in Clay. Find Jobs returned 53 posts; 14 passed the free checks. The lesson: the search covered all of Nigeria, not Lagos, and most employers were too big. That pushed me to a different lead source for Week 3.
+Screen: scroll to the four tiles and the dated line.
 
-### 2:10 to 3:30 · Week 3: the Clay to HubSpot loop
-**Screen:** VS Code, the loop diagram in `context/crm-design.md` "As built".
-> Week 3 is the core: a closed loop between Clay and HubSpot.
-**Screen:** Clay `nigerian-sb-leaders-enriched`.
-> Table A holds the leads. 69 of them were pushed into HubSpot as contacts with their companies: zero duplicates, zero mismatches, checked through the API.
-**Screen:** HubSpot Workflow 1.
-> When a Clay lead lands, HubSpot Workflow 1 sends its record ID to a Clay webhook.
-**Screen:** Clay `Ello ICP Fit Check`, scroll the B0 to B6 columns.
-> Table B runs the ICP checks, B0 to B6: domain, not a recruiter, segment by AI, size, country, CAC registration. Free checks run first, so paid columns only run on rows that can still pass. It writes ICP fit and the reason back to HubSpot.
-**Screen:** HubSpot Workflow 1 branches, then Workflow 2.
-> Meets criteria becomes an MQL with a call task and an alert. When sales sets it to SQL, Workflow 2 creates a deal in the Ello pipeline, priced by company size.
-**Screen:** dashboard "Ello · Week 3".
-> The honest result: of 69 real leads, 67 don't meet the ICP, 2 have no result, and none reached MQL. The list was mostly the wrong kind of business. I proved the Meets path with test contacts, including a deal at Discovery held for 180,000 naira. Testing also caught real bugs: a webhook that sent the word "Email" instead of the address, and a lookup setting that created duplicate companies. Both fixed and re-tested.
+> As of the fifth of December: 67 of 69 leads were rejected by the checks before anyone spent sales time on them. One passed, only with a manual override. 353 records pulled, 109 work emails. To be clear up front: no emails have been sent, so there are no reply or meeting numbers yet.
 
-### 3:30 to 4:30 · Week 4: n8n routing
-**Screen:** n8n canvas "Ello: Clay to Sheet".
-> Week 4 adds n8n. Table A turns ICP fit into a score: 85 for Meets, 50 for Needs review, 20 for Doesn't meet. Clay posts each row to this webhook. A Code node routes it: 70 or more is hot, below 70 is other, and anything missing goes to review with no guessed score. Every row is logged to a Google Sheet.
-**Screen:** Google Sheet, route column (real names hidden).
-> 64 real rows came through: 1 hot, 62 other, 1 review. One bug here: parallel runs overwrote each other's rows until I turned on Use Append. And one open issue: Clay shows 68 rows sent, and 4 or 5 aren't in the Sheet yet. That's the next thing I'm checking in the n8n executions.
+## 0:45 to 1:05 · Problem
 
-### 4:30 to 5:00 · Close
-**Screen:** Notion "Ello GTM OS", then back to VS Code `work-log/2026-W49.md`.
-> Every change is logged in a weekly work log, and the docs are mirrored to Notion for the team, with the repo as the source of truth.
-> Next: fix the lost rows, decide how to handle the CAC check, which keeps returning unclear, and feed the system better-fit leads. Thanks for watching.
+Screen: Problem section.
+
+> Ello sells to Nigerian small businesses, Lagos first. GSMA found over half of surveyed Nigerian e-commerce small businesses sell only through Facebook, Instagram and WhatsApp. So few have a website or a work email, and Ello's terms say every business is verified before it goes live. A lead that isn't CAC registered isn't a lead.
+
+## 1:05 to 1:30 · ICP and signal
+
+Screen: ICP and signal section, then the signal matrix table.
+
+> I scored three signals. Instagram vendors who take orders by DM scored highest on paper, twelve of twelve, but Instagram gives you handles, not contact details. Lagos businesses hiring a customer service rep scored ten, and company contacts were far easier to source, so I built that one first. The third, Nigerian business leaders who hired for a customer service role in the last six months, came in Week 3. I'll show why.
+
+## 1:30 to 2:30 · System: the Miro board (60 seconds)
+
+Screen: open https://miro.com/app/board/uXjVEGWf3h0=/ and pan row by row. Point at each box as you name it.
+
+> This is the system as built, with live counts on every box. Purple is a step, yellow diamonds are decisions, white boxes are leads dropped, held or not built.
+>
+> Row one: the Context OS in Claude Code and GitHub feeds the signal. 103 job posts, from Clay Find Jobs and a Jobberman import. 55 pass free checks, 42 businesses. Then the diamond: work email? Zero of 42. So signal one is parked, and I switched to 250 business leaders. 109 had a work email, 69 matched their company's domain.
+>
+> Row two: those 69 go into HubSpot, and a HubSpot workflow sends each one to Clay for the ICP checks. Free checks first: domain, recruiter, competitor list. Paid checks only on rows that can still pass. Registration last. 67 don't meet, one meets, one has no result.
+>
+> Row three: HubSpot workflows for MQL and deal, then Clay sends a fit score to n8n, which routes hot, other or review into a Sheet. The sequence at the end is approved but not built. And the loop back: results update the Context OS for the next run.
+
+## 2:30 to 3:25 · Build and the live run
+
+Screen: case study page, Build cards and screenshots (5 seconds), then switch to n8n.
+
+> Every card on the page matches a box on the board. Here's it running.
+
+Screen: n8n, workflow "clay-to-sheet", Executions tab. Show the list of 4 Dec runs, open one test execution, click through the nodes.
+
+> These are the executions from the fourth of December. Each one is a row from Clay: the webhook receives it, Score and route reads the fit score, seventy or more is hot, forty to sixty-nine goes to review, below forty is other, and anything missing goes to review with the reason. Then it logs to the Leads tab and routes.
+
+Backup if n8n will not load: HubSpot, Automation, Workflow 2 "Ello SQL to deal". Show the branches.
+
+> If a lead is set to SQL, HubSpot creates a deal at Discovery held and prices it from company size: one to ten staff is Starter at a hundred and eighty thousand naira a year.
+
+## 3:25 to 3:45 · Decisions
+
+Screen: Decisions table.
+
+> Every rule has a cost written next to it. Free checks before paid ones, so a row that fails the domain check costs zero credits. And never guess: a missing domain or an unclear registration goes to review, because a wrong "meets" sends a sales call to the wrong business.
+
+## 3:45 to 4:10 · Results
+
+Screen: Results section, the two funnels.
+
+> The system works. The lists were the wrong businesses. Of 69 real leaders, 67 failed the ICP, 49 of them because they weren't retail, food or salons. On the hiring side, one of 42 businesses was even in a target segment. That's the real finding: job boards skew to large employers and recruiters, so the source matters more than the signal.
+
+## 4:10 to 4:30 · What broke
+
+Screen: What broke table, then the "fit_score is blank" screenshot.
+
+> The biggest lesson is on cost. I paid to enrich all 250 leaders before the free checks ran, and 67 of 69 then failed. Next run, the domain and segment checks go first. Two bugs are still open: Clay won't send a row with a blank field, and 68 rows left Clay but 64 reached the Sheet.
+
+## 4:30 to 5:00 · Next, and the fit
+
+Screen: Next list.
+
+> Next: checks before enrichment, find those lost rows and rate-limit the Clay column, send "missing" instead of a blank, settle the registration check, re-run the hiring signal on a source with owner contacts and written approval, add failure alerts, then pick a sequencer and send the three approved emails.
+>
+> [FIT LINE: one sentence on why this build fits the Remote.com GTM Product Specialist role. Draft: "This is the work I want to do as a GTM Product Specialist: turn a go-to-market idea into a system in the CRM and automation tools, measure it honestly, and say plainly what didn't work." Check it against the job post before recording.]
+
+## Word count
+
+About 820 spoken words, about 5.5 minutes at 150 words a minute. If you run long, trim the Problem beat to its first and last sentences.
